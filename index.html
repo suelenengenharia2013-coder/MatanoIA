@@ -1,0 +1,3938 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#244B3C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link id="metanoiaFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23fbf8f0'/%3E%3Cpath d='M66 28c-15 0-27 11-27 25 0 8 4 15 10 19l-1 10h25V69c7-4 11-10 11-17 0-13-12-24-27-24z' fill='none' stroke='%23102636' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M54 44a10 10 0 0 0 0 16 8 8 0 0 1 0-16z' fill='%23102636'/%3E%3Cpath d='M69 36v28M61 45h16' stroke='%23102636' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M25 69c18-17 53-28 77-21-9 17-37 31-67 36' fill='none' stroke='%23c99b43' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M24 94c14-7 28-7 40 0 12-7 26-7 40 0M30 101c12-5 23-5 34 0 11-5 22-5 34 0' fill='none' stroke='%23102636' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link id="metanoiaAppleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23fbf8f0'/%3E%3Cpath d='M66 28c-15 0-27 11-27 25 0 8 4 15 10 19l-1 10h25V69c7-4 11-10 11-17 0-13-12-24-27-24z' fill='none' stroke='%23102636' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M54 44a10 10 0 0 0 0 16 8 8 0 0 1 0-16z' fill='%23102636'/%3E%3Cpath d='M69 36v28M61 45h16' stroke='%23102636' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M25 69c18-17 53-28 77-21-9 17-37 31-67 36' fill='none' stroke='%23c99b43' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M24 94c14-7 28-7 40 0 12-7 26-7 40 0M30 101c12-5 23-5 34 0 11-5 22-5 34 0' fill='none' stroke='%23102636' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>MetanóIA — Mudança de Mente, Corpo e Espírito</title>
+  <meta name="application-version" content="2.1.0">
+  <style>
+    :root {
+      --green: #14362f;
+      --green2: #276355;
+      --green3: #36806f;
+      --mint: #e6f1ec;
+      --mint2: #d1e5dc;
+      --cream: #f7f6f1;
+      --desktop-bg: #e7ebe8;
+      --ink: #1f2d29;
+      --muted: #60706b;
+      --line: #dfe6e1;
+      --gold: #c99b43;
+      --gold-light: #f3d696;
+      --gold-soft: #fbf4e4;
+      --white: #ffffff;
+      --rose: #fae9e6;
+      --rose-ink: #842e23;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--desktop-bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Moldura estilo smartphone nativo (100% no celular, 480px centralizado no desktop) */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--cream);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(20, 54, 47, 0.14);
+    }
+
+    @media (min-width: 520px) {
+      body { padding: 14px 0; }
+      .app-shell {
+        min-height: calc(100dvh - 28px);
+        border-radius: 32px;
+        border: 1px solid #cfd8d2;
+        overflow-x: clip;
+      }
+      .top-bar { border-radius: 31px 31px 0 0; }
+      .bottom-nav { border-radius: 0 0 31px 31px; }
+    }
+
+    /* Melhor aproveitamento de tela em notebooks e desktops */
+    @media (min-width: 760px) {
+      .app-shell { max-width: 760px; }
+      .app-content { padding: 22px 24px calc(96px + var(--safe-bottom)); }
+      .top-bar { padding: 14px 22px; }
+      .bottom-nav { max-width: 760px; padding-left: 12px; padding-right: 12px; }
+      .nav-tab { font-size: 0.72rem; }
+      .modal-sheet { max-width: 560px; }
+    }
+
+    /* Top App Bar compacto e fixo */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--green) 0%, #1d4a40 65%, var(--green2) 100%);
+      color: var(--white);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid rgba(201, 155, 67, 0.45);
+      box-shadow: 0 4px 16px rgba(20, 54, 47, 0.18);
+    }
+
+    .brand-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .brand-ia {
+      background: linear-gradient(135deg, #f6da9b 0%, var(--gold) 100%);
+      color: #14362f;
+      padding: 1px 6px;
+      border-radius: 7px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: #d6e7e0;
+      font-weight: 500;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 175px;
+    }
+
+    .sos-top-btn {
+      background: linear-gradient(135deg, #c64b39, #9b3223);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 8px 11px;
+      min-height: 38px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(155, 50, 35, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .sos-top-btn:active {
+      transform: scale(0.96);
+    }
+
+    .profile-top-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 4px 9px 4px 5px;
+      min-height: 38px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .profile-top-btn:active {
+      transform: scale(0.96);
+    }
+
+    .avatar-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f6da9b 0%, var(--gold) 100%);
+      color: var(--green);
+      font-weight: 900;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Ícone minimalista de transformação Metanoia / MetanóIA */
+    .metanoia-app-icon {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border-radius: 13px;
+      background: #fbf8f0;
+      border: 1.5px solid rgba(201, 155, 67, 0.72);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      transition: transform 0.15s ease;
+    }
+
+    .metanoia-app-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .brand-lockup:active .metanoia-app-icon {
+      transform: scale(0.96);
+    }
+
+    .profile-icon-showcase {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #fbf8f0;
+      border: 1px solid #e3dcc8;
+      margin-bottom: 12px;
+    }
+
+    .profile-icon-showcase .metanoia-app-icon {
+      width: 64px;
+      height: 64px;
+      min-width: 64px;
+      border-radius: 18px;
+      padding: 4px;
+    }
+
+    /* Área de conteúdo das abas */
+    .app-content {
+      flex: 1;
+      padding: 14px 14px calc(88px + var(--safe-bottom));
+    }
+
+    .tab-view {
+      display: none;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards mobile-first */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(20, 54, 47, 0.04);
+    }
+
+    .card-mentor {
+      background: linear-gradient(155deg, #163b33 0%, #225448 100%);
+      color: var(--white);
+      border: 1px solid rgba(201, 155, 67, 0.55);
+    }
+
+    .card-highlight {
+      background: linear-gradient(180deg, #ffffff 0%, #f3f9f6 100%);
+      border-color: #c8ded3;
+    }
+
+    h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--green);
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--green);
+      margin: 0 0 6px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .metrics-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .metric {
+      background: var(--mint);
+      padding: 12px;
+      border-radius: 15px;
+      border: 1px solid #d2e4db;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1.2;
+      margin: 2px 0;
+    }
+
+    .metric small {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid #d0e3da;
+    }
+
+    .pill-gold {
+      background: var(--gold-soft);
+      color: #7c5613;
+      border-color: #ead5a7;
+    }
+
+    .progress {
+      height: 10px;
+      background: #e8eeea;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green2), var(--green3));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-gold span {
+      background: linear-gradient(90deg, #c99b43, #e2b862);
+    }
+
+    /* Inputs e botões touch-friendly (min-height 44px) */
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 650;
+      color: var(--ink);
+      margin: 10px 0 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #cbd7d0;
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.92rem;
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    button.btn {
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--green2);
+      color: var(--white);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    button.btn:active {
+      transform: scale(0.98);
+    }
+
+    button.btn-secondary {
+      background: var(--mint);
+      color: var(--green);
+      border: 1px solid #cce0d6;
+    }
+
+    button.btn-gold {
+      background: var(--gold);
+      color: #14362f;
+    }
+
+    button.btn-danger {
+      background: linear-gradient(135deg, #c64b39, #9b3223);
+      color: #fff;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .row > * {
+      flex: 1 1 auto;
+    }
+
+    /* Checklist touch-friendly */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      margin: 6px 0;
+      border-radius: 13px;
+      background: #fafcfa;
+      border: 1px solid #edf2ee;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .check-item input {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      min-height: 20px;
+      margin-top: 2px;
+      accent-color: var(--green2);
+      cursor: pointer;
+    }
+
+    .check-item label {
+      margin: 0;
+      font-weight: 500;
+      font-size: 0.88rem;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .pts-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green2);
+      background: var(--mint);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .quote {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin: 10px 0;
+      font-size: 0.88rem;
+    }
+
+    .note {
+      background: #f3f6f4;
+      border: 1px solid #e1e9e4;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 11px 12px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    .timer-big {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 0.02em;
+      margin: 8px 0 2px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      background: #f8fbf9;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      margin-top: 7px;
+      font-size: 0.83rem;
+    }
+
+
+    .daily-target-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .daily-target {
+      background: #f7faf8;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      min-width: 0;
+    }
+    .daily-target label { margin: 0 0 5px; }
+    .daily-target input {
+      min-height: 38px;
+      padding: 6px 9px;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .daily-target small { display:block; color:var(--muted); font-size:.72rem; margin-top:3px; }
+    .weight-chart-wrap {
+      width: 100%;
+      overflow: hidden;
+      margin-top: 12px;
+      padding: 8px 4px 2px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfdfb;
+    }
+    .weight-chart-wrap svg { display:block; width:100%; height:auto; }
+    .weight-chart-empty { color:var(--muted); font-size:.82rem; padding:18px 8px; text-align:center; }
+
+    /* Tabela compacta de relatório */
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .report-table th, .report-table td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .report-table th {
+      background: #f3f8f5;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Medalhas */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .badge-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px;
+      background: #fafcfa;
+    }
+
+    .badge-card.unlocked {
+      background: linear-gradient(155deg, #ffffff, #f0f9f4);
+      border-color: #9ac5b2;
+      box-shadow: 0 4px 12px rgba(39, 99, 85, 0.08);
+    }
+
+    .badge-card.locked {
+      opacity: 0.72;
+    }
+
+    /* Bottom Navigation Bar fixa estilo app nativo */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      padding: 6px 2px calc(6px + var(--safe-bottom));
+      z-index: 45;
+      box-shadow: 0 -4px 18px rgba(20, 54, 47, 0.07);
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: 0;
+      min-height: 50px;
+      padding: 4px 1px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 0.62rem;
+      font-weight: 650;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-tab svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2.1;
+    }
+
+    .nav-tab.active {
+      color: var(--green);
+      background: var(--mint);
+      font-weight: 800;
+    }
+
+    .nav-tab.active svg {
+      stroke: var(--green2);
+    }
+
+    /* Chat IA Styles */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #f5f8f6;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+
+    .chat-msg {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      word-wrap: break-word;
+    }
+
+    .chat-msg.ai {
+      align-self: flex-start;
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid #d5e3dc;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 6px rgba(20, 54, 47, 0.05);
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green2) 100%);
+      color: var(--white);
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+
+    .chat-chip {
+      white-space: nowrap;
+      background: var(--mint);
+      color: var(--green);
+      border: 1px solid #cbe0d5;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 650;
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      padding: 2px 4px;
+    }
+
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--green2);
+      animation: bounceDot 1.2s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* Modal SOS 10 min */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 36, 31, 0.76);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+    }
+
+    @media (min-width: 520px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--white);
+      border-radius: 26px 26px 0 0;
+      padding: 20px 16px calc(24px + var(--safe-bottom));
+      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.28);
+    }
+
+    @media (min-width: 520px) {
+      .modal-sheet {
+        border-radius: 24px;
+      }
+    }
+
+    .step-pill {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      background: #fafcfa;
+    }
+
+    .step-pill.active {
+      background: var(--mint);
+      border-color: var(--green2);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+
+    /* Lembretes MetanóIA */
+    .reminder-top-btn {
+      position: relative;
+      width: 38px; height: 38px; min-width: 38px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px; border: 1px solid rgba(255,255,255,.28);
+      background: rgba(255,255,255,.14); color: #fff;
+      font-size: 1.12rem; cursor: pointer;
+    }
+    .reminder-count {
+      position: absolute; top: -5px; right: -5px;
+      min-width: 17px; height: 17px; padding: 0 4px;
+      border-radius: 999px; display: none; align-items: center; justify-content: center;
+      background: #d9a441; color: #17382f; border: 1px solid #fff;
+      font-size: .62rem; font-weight: 900; line-height: 1;
+    }
+    .reminder-form { display: grid; gap: 10px; margin: 12px 0 18px; }
+    .reminder-form label { display: grid; gap: 5px; color: var(--green); font-size: .8rem; font-weight: 750; }
+    .reminder-form input, .reminder-form textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 12px;
+      padding: 11px 12px; background: #fbfcfa; color: var(--ink);
+      font: inherit; font-size: .9rem; outline-color: var(--green2);
+    }
+    .reminder-form textarea { min-height: 68px; resize: vertical; }
+    .reminder-item {
+      border: 1px solid var(--line); border-radius: 15px; padding: 12px;
+      margin: 9px 0; background: #fbfcfa;
+    }
+    .reminder-item.overdue { border-color: #e4b6ae; background: #fff8f6; }
+    .reminder-item.done { opacity: .68; background: #f1f5f1; }
+    .reminder-item h3 { margin: 0; font-size: .92rem; color: var(--green); }
+    .reminder-item p { margin: 4px 0; font-size: .8rem; color: var(--muted); white-space: pre-wrap; }
+    .reminder-meta { font-size: .73rem; font-weight: 700; margin-top: 5px; color: var(--green2); }
+    .reminder-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .reminder-actions button { border: 1px solid var(--line); border-radius: 9px; padding: 6px 9px; background: #fff; color: var(--green); font-size: .72rem; font-weight: 700; cursor: pointer; }
+    .reminder-actions button.danger { color: #963d31; }
+    .reminder-empty { text-align: center; color: var(--muted); padding: 20px 10px; font-size: .84rem; }
+    .reminder-notice { border-radius: 12px; background: var(--gold-soft); color: #65502a; padding: 10px 12px; font-size: .74rem; margin: 8px 0; }
+
+    /* Toast mobile */
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 650;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      z-index: 80;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
+  
+    /* Hábitos saudáveis — aba Mente */
+    .healthy-habit-list { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+    .healthy-habit-row { display:flex; align-items:center; gap:10px; padding:11px 12px; border:1px solid var(--line); border-radius:13px; background:#fbfdfb; }
+    .healthy-habit-row input[type="checkbox"] { width:20px; height:20px; accent-color:var(--green2); flex:0 0 auto; }
+    .healthy-habit-row label { flex:1; margin:0; font-weight:600; }
+    .habit-delete { border:0; background:transparent; color:var(--muted); font-size:1.1rem; padding:4px 7px; cursor:pointer; }
+    .habit-progress { height:9px; background:#e8eee9; border-radius:99px; overflow:hidden; margin:8px 0 4px; }
+    .habit-progress > span { display:block; height:100%; background:linear-gradient(90deg,var(--green2),#72a98f); border-radius:99px; transition:width .2s; }
+    .habit-tip { background:var(--gold-soft); border:1px solid #ead6aa; border-radius:15px; padding:13px; color:#59451f; }
+    .habit-tip p { margin:6px 0 0; }
+
+  
+    .achievement-overview{background:linear-gradient(135deg,#eff8f2,#fff8e8)!important;border:1px solid #d9e9dc}
+    .achievement-total{display:flex;align-items:baseline;gap:12px;margin:14px 0 8px}.achievement-total strong{font-size:2rem;color:#176b4a}.achievement-total span{color:var(--muted);font-size:.88rem}
+    .achievement-track,.achievement-category i{display:block;height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden}.achievement-track span,.achievement-category i span{display:block;height:100%;width:0;background:linear-gradient(90deg,#168653,#55b878);border-radius:99px;transition:width .25s}
+    .achievement-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+    .achievement-category{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px;text-align:left;display:flex;flex-direction:column;gap:5px;color:var(--text);cursor:pointer}
+    .achievement-category.active{border:2px solid #238354;background:#eff8f2}.achievement-category b{font-size:1.2rem;color:#176b4a}.achievement-category small{color:var(--muted)}.achievement-category i{height:6px;margin-top:3px}
+    .achievement-list{display:grid;gap:9px;margin-top:12px}.achievement-item{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;border:1px solid #d8e2dc;border-radius:13px;padding:11px;background:#f0f2f1}.achievement-item.unlocked{background:#e9f7ed;border-color:#a9d9b5}.achievement-medal{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;background:#d9dde2;color:#667085}.achievement-item.unlocked .achievement-medal{background:linear-gradient(145deg,#ffe08a,#e5a51b);color:#6e4700}.achievement-item h3{font-size:.94rem;margin:0 0 3px}.achievement-item p{font-size:.78rem;margin:0;color:var(--muted)}.achievement-status{font-size:.72rem;font-weight:700;white-space:nowrap;color:#697386}.achievement-item.unlocked .achievement-status{color:#167447}.achievement-date{font-size:.7rem;color:#167447;margin-top:3px;text-align:right}
+    @media(max-width:520px){.achievement-categories{gap:6px}.achievement-category{padding:9px 7px}.achievement-category span{font-size:.82rem}.achievement-item{grid-template-columns:38px 1fr}.achievement-medal{width:36px;height:36px}.achievement-status{grid-column:2;text-align:left}.achievement-date{text-align:left}}
+
+
+    /* IDENTIDADE VISUAL OFICIAL — METANÓIA | camada exclusivamente visual */
+    :root {
+      --green: #244B3C;
+      --green2: #315F4C;
+      --green3: #78947A;
+      --mint: #E8EEE5;
+      --mint2: #DCE7D9;
+      --cream: #F4F0E6;
+      --desktop-bg: #EAE6DC;
+      --ink: #554D48;
+      --muted: #776F68;
+      --line: #E4DED2;
+      --gold: #C5A568;
+      --gold-light: #E4D2A8;
+      --gold-soft: #F7F0E2;
+      --white: #FFFEFA;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html, body { background: var(--cream); color: var(--ink); font-family: 'Roboto', sans-serif; }
+    .app-shell { background: var(--cream); box-shadow: 0 12px 42px rgba(36,75,60,.12); }
+    .top-bar {
+      background: linear-gradient(115deg, #244B3C 0%, #315F4C 72%, #78947A 140%);
+      border-bottom: 2px solid rgba(197,165,104,.8);
+      box-shadow: 0 5px 18px rgba(36,75,60,.13);
+    }
+    .brand-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.48rem; font-weight: 700; letter-spacing: -.035em; }
+    .brand-ia { background: none; color: var(--gold-light); padding: 0; border-radius: 0; box-shadow: none; font-weight: 700; }
+    .brand-sub { font-family: 'Montserrat', sans-serif; color: #E9E6D9; font-size: .62rem; letter-spacing: .015em; }
+    .metanoia-app-icon { background: var(--cream); border: 1.5px solid var(--gold); box-shadow: 0 3px 10px rgba(0,0,0,.15); border-radius: 50%; padding: 2px; }
+    .profile-icon-showcase { background: #F8F5ED; border-color: #E4D9C2; }
+    .profile-icon-showcase .metanoia-app-icon { border-radius: 50%; }
+    .app-content { background: var(--cream); }
+    .card {
+      background: #FFFEFA; border-color: #E6E0D5; border-radius: 21px;
+      box-shadow: 0 5px 18px rgba(65,57,46,.055);
+    }
+    .card-mentor { background: linear-gradient(145deg,#244B3C 0%,#315F4C 100%); border-color: rgba(197,165,104,.7); }
+    .card-highlight { background: linear-gradient(180deg,#FFFEFA 0%,#F0F3EA 100%); border-color: #D7E1D3; }
+    h1, h2, h3, .section-title, .brand-title { font-family: 'Playfair Display', Georgia, serif; }
+    h2, h3 { color: var(--green); }
+    p, label, .muted, .nav-tab, button, input, select, textarea { font-family: 'Montserrat', 'Roboto', sans-serif; }
+    .muted { color: var(--muted); }
+    .metric { background: #E8EEE5; border-color: #D7E2D3; border-radius: 17px; }
+    .metric strong, .timer-big { color: var(--green); font-family: 'Roboto', sans-serif; }
+    .pill { background: #E8EEE5; border-color: #D7E2D3; color: var(--green); }
+    .pill-gold, .quote { background: var(--gold-soft); border-color: #E8D8B5; color: #6E592F; }
+    .progress { background: #E6E5DB; }
+    .progress span { background: linear-gradient(90deg,#244B3C,#78947A); }
+    .progress-gold span { background: linear-gradient(90deg,#B18B4D,#D8BD83); }
+    input, select, textarea { background: #FFFEFA; border-color: #D8D1C5; border-radius: 13px; color: var(--ink); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(120,148,122,.28); border-color: var(--green3); }
+    button.btn { background: var(--green); border-radius: 14px; box-shadow: 0 3px 9px rgba(36,75,60,.12); }
+    button.btn-secondary { background: #E8EEE5; color: var(--green); border-color: #D5E0D2; box-shadow: none; }
+    button.btn-gold { background: var(--gold); color: #342D25; }
+    .bottom-nav { background: rgba(250,248,241,.97); border-top-color: #E1DACA; box-shadow: 0 -5px 20px rgba(65,57,46,.07); }
+    .nav-tab { color: #817970; font-family: 'Montserrat',sans-serif; font-weight: 600; }
+    .nav-tab.active { color: var(--green); background: #E8EEE5; }
+    .nav-tab.active svg { stroke: var(--green); }
+    .check-item, .history-item, .chat-box { background: #FAF8F2; border-color: #E9E3D8; }
+    .check-item input, .healthy-habit-row input[type="checkbox"] { accent-color: var(--green); }
+    .pts-tag { background: #E8EEE5; color: var(--green); }
+    .badge-card.unlocked, .achievement-item.unlocked { background: #EFF3E9; border-color: #C7D8C3; }
+    .achievement-category.active { border-color: var(--gold); background: #F7F0E2; }
+    .achievement-category b { color: var(--green); }
+    .achievement-medal, .achievement-item.unlocked .achievement-medal { background: linear-gradient(145deg,#E8D6A9,#C5A568); color: #554323; }
+    .sos-top-btn { box-shadow: 0 3px 10px rgba(120,48,36,.22); }
+    @media (min-width: 520px) {
+      .app-shell { border-color: #DED7C9; }
+    }
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP APP BAR COMPACTO -->
+    <header class="top-bar">
+      <div class="brand-lockup" onclick="switchTab('tab-inicio')" title="MetanóIA — Transforme sua mente">
+        <span class="metanoia-app-icon" aria-hidden="true">
+          <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="64" cy="64" r="54" stroke="#C5A568" stroke-width="5"/>
+            <path d="M64 27c-7 0-13 5.7-13 12.8S57 53 64 53s13-6.1 13-13.2S71 27 64 27Z" fill="#244B3C"/>
+            <path d="M64 56v13" stroke="#244B3C" stroke-width="5" stroke-linecap="round"/>
+            <path d="M59 68C44 51 29 53 23 58c4 20 18 34 36 35M69 68c15-17 30-15 36-10-4 20-18 34-36 35" stroke="#244B3C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M64 70c-12 10-17 23-17 34 7-3 13-8 17-15 4 7 10 12 17 15 0-11-5-24-17-34Z" fill="#78947A" stroke="#244B3C" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M64 85v22" stroke="#C5A568" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div style="min-width:0">
+          <div class="brand-title">
+            <span>Metanó<span class="brand-ia">IA</span></span>
+          </div>
+          <div class="brand-sub" id="headerGreetingSub">Transforme sua mente • Corpo, mente e espírito</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+        <button type="button" class="reminder-top-btn" onclick="openRemindersModal()" aria-label="Abrir lembretes" title="Meus lembretes">
+          <span aria-hidden="true">🔔</span><span class="reminder-count" id="reminderCount">0</span>
+        </button>
+        <button type="button" class="profile-top-btn" onclick="switchTab('tab-perfil')" aria-label="Abrir Meu Perfil">
+          <span class="avatar-circle" id="headerAvatarInitial">M</span>
+          <span id="headerProfileName">Perfil</span>
+        </button>
+        <button type="button" class="sos-top-btn" onclick="openEmergencyModal()" aria-label="Abrir pausa de emergência de 10 minutos">
+          <span>🛡️ SOS</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO DAS ABAS -->
+    <main class="app-content">
+
+      <!-- =================================================================== -->
+      <!-- ABA 1: INÍCIO (EVOLUÇÃO 365, DICA DO DIA METANÓIA, HÁBITOS DIÁRIOS) -->
+      <!-- =================================================================== -->
+      <section id="tab-inicio" class="tab-view active" aria-label="Início e Evolução">
+        <!-- Dica do Dia MetanóIA unificada (1 por dia do ano, sem botões anterior/hoje/próximo) -->
+        <div class="card card-mentor">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <span class="pill pill-gold">✨ Dica do Dia MetanóIA</span>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="pill" id="aiTipDayBadge" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.2)">Dia 1/365</span>
+              <button type="button" class="btn btn-secondary" style="min-height:32px;padding:4px 9px;font-size:0.74rem" id="aiTipFavBtn" onclick="toggleFavoriteCurrentAiTip()">☆</button>
+            </div>
+          </div>
+          <div style="margin-bottom:6px">
+            <span class="pill" id="aiTipPillarBadge" style="background:rgba(243,214,150,0.18);color:#f6da9b;border-color:rgba(243,214,150,0.35)">Renovação da Mente</span>
+          </div>
+          <h3 id="aiTipTitle" style="color:#f6da9b;font-size:1.02rem;margin-bottom:4px">Dica do dia</h3>
+          <p id="aiTipBody" style="margin:0 0 12px;font-size:0.9rem;color:#eef7f3;line-height:1.5"></p>
+          <button type="button" class="btn btn-gold" style="width:100%" onclick="openChatWithTodayTip()">
+            💬 Conversar com o Mentor MetanóIA
+          </button>
+        </div>
+
+        <!-- Painel de evolução de 365 dias -->
+        <div class="card card-highlight">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <h2 style="margin:0">Minha Evolução • 365 Dias</h2>
+            <span class="pill pill-gold" id="journeyDayBadge">Dia 1 de 365</span>
+          </div>
+
+          <div class="metrics-2" style="margin-bottom:10px">
+            <div class="metric">
+              <small>Dias de jornada</small>
+              <strong id="kpiJourneyDays">1 / 365</strong>
+              <small id="kpiJourneyPct">0,3% concluído</small>
+            </div>
+            <div class="metric" style="background:var(--gold-soft);border-color:#ead6aa">
+              <small>Hábitos hoje</small>
+              <strong id="kpiHabitsPct" style="color:#7d5613">0%</strong>
+              <small id="kpiHabitPtsSub">0 / 90 pts</small>
+            </div>
+          </div>
+
+          <h3>Áreas da Transformação</h3>
+          <div style="margin-top:8px">
+            <div class="row" style="justify-content:space-between;font-size:0.82rem">
+              <span><strong>Corpo e Saúde Física</strong></span>
+              <span id="areaPhysicalVal">0%</span>
+            </div>
+            <div class="progress"><span id="areaPhysicalBar"></span></div>
+
+            <div class="row" style="justify-content:space-between;font-size:0.82rem">
+              <span><strong>Disciplina e Rotina</strong></span>
+              <span id="areaDisciplineVal">0%</span>
+            </div>
+            <div class="progress"><span id="areaDisciplineBar"></span></div>
+
+            <div class="row" style="justify-content:space-between;font-size:0.82rem">
+              <span><strong>Saúde Mental e Liberdade</strong></span>
+              <span id="areaMentalVal">0%</span>
+            </div>
+            <div class="progress"><span id="areaMentalBar"></span></div>
+
+            <div class="row" style="justify-content:space-between;font-size:0.82rem">
+              <span><strong>Vida Espiritual e Fé</strong></span>
+              <span id="areaSpiritualVal">0%</span>
+            </div>
+            <div class="progress progress-gold"><span id="areaSpiritualBar"></span></div>
+          </div>
+        </div>
+
+        <!-- Sistema de 9 hábitos diários com pontuação -->
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:4px">
+            <h2 style="margin:0">Hábitos Diários</h2>
+            <span class="pill" id="habitScoreBadge">0 / 90 pts</span>
+          </div>
+          <p class="muted" style="margin-bottom:8px">Pontuação acompanha sua constância — sem culpa quando algum item não acontecer hoje.</p>
+
+          <div class="progress"><span id="habitProgressBar"></span></div>
+          <div class="muted" id="habitSummaryText" style="margin-bottom:8px">0 de 9 hábitos (0%)</div>
+
+          <div id="habitsList">
+            <div class="check-item"><input type="checkbox" id="h1" data-pts="10" data-area="physical"><label for="h1">Beber água adequadamente ao longo do dia</label><span class="pts-tag">+10</span></div>
+            <div class="check-item"><input type="checkbox" id="h2" data-pts="10" data-area="physical"><label for="h2">Seguir o planejamento alimentar</label><span class="pts-tag">+10</span></div>
+            <div class="check-item"><input type="checkbox" id="h3" data-pts="10" data-area="discipline"><label for="h3">Respeitar o horário de jejum escolhido</label><span class="pts-tag">+10</span></div>
+            <div class="check-item"><input type="checkbox" id="h4" data-pts="10" data-area="physical"><label for="h4">Caminhar ou praticar exercícios</label><span class="pts-tag">+10</span></div>
+            <div class="check-item"><input type="checkbox" id="h5" data-pts="15" data-area="mental"><label for="h5">Evitar pornografia</label><span class="pts-tag">+15</span></div>
+            <div class="check-item"><input type="checkbox" id="h6" data-pts="10" data-area="mental"><label for="h6">Controlar o tempo nas redes sociais</label><span class="pts-tag">+10</span></div>
+            <div class="check-item"><input type="checkbox" id="h7" data-pts="10" data-area="spiritual"><label for="h7">Fazer o devocional</label><span class="pts-tag">+10</span></div>
+            <div class="check-item"><input type="checkbox" id="h8" data-pts="5" data-area="discipline"><label for="h8">Ler pelo menos algumas páginas de um livro</label><span class="pts-tag">+5</span></div>
+            <div class="check-item"><input type="checkbox" id="h9" data-pts="10" data-area="discipline"><label for="h9">Dormir no horário planejado</label><span class="pts-tag">+10</span></div>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <button type="button" class="btn" onclick="markDayCompleted()">✓ Concluir dia</button>
+            <button type="button" class="btn btn-secondary" onclick="resetHabitsToday()">Reiniciar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ABA 2: CORPO (METAS, PROGRESSO PESO, ÁGUA, ALIMENTAÇÃO, EXERCÍCIO)  -->
+      <!-- =================================================================== -->
+      <section id="tab-fisico" class="tab-view" aria-label="Corpo e Saúde Física">
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <h2 style="margin:0">Métricas</h2>
+            <span class="pill">Corpo</span>
+          </div>
+          <div class="metrics-2">
+            <div class="metric"><small>Peso inicial</small><strong id="physInitialWeight">104,55 kg</strong></div>
+            <div class="metric"><small>Altura</small><strong id="physHeight">162 cm</strong></div>
+            <div class="metric"><small>Metabolismo basal (TMB)</small><strong id="physBmr">1.742 kcal</strong></div>
+            <div class="metric"><small>Gasto diário est.</small><strong id="physTdee">2.395 kcal</strong></div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <span class="pill" id="physCalorieTargetPill">Meta provisória: ~1.950 kcal</span>
+            <span class="pill" id="physProteinTargetPill">Proteína: 110–125 g/dia</span>
+          </div>
+          <p class="note">Estimativas por fórmula, não medições. Ajuste conforme evolução e orientação profissional. A redução de gordura abdominal ocorre com a redução global de gordura.</p>
+        </div>
+
+        <!-- Metas diárias de macronutrientes e hidratação -->
+        <div class="card">
+          <h2>Metas Diárias</h2>
+          <p class="muted">Ajuste os valores de referência para acompanhar sua rotina. Os campos ficam salvos neste aparelho.</p>
+          <div class="daily-target-grid">
+            <div class="daily-target">
+              <label for="targetProtein">Proteínas</label>
+              <input type="text" id="targetProtein" value="110–125" placeholder="Ex.: 120" onchange="saveBodyTargets()">
+              <small>Gramas por dia (g/dia)</small>
+            </div>
+            <div class="daily-target">
+              <label for="targetCarbs">Carboidratos</label>
+              <input type="number" id="targetCarbs" min="0" step="1" placeholder="Definir" onchange="saveBodyTargets()">
+              <small>Gramas por dia (g/dia)</small>
+            </div>
+            <div class="daily-target">
+              <label for="targetFat">Gorduras</label>
+              <input type="number" id="targetFat" min="0" step="1" placeholder="Definir" onchange="saveBodyTargets()">
+              <small>Gramas por dia (g/dia)</small>
+            </div>
+            <div class="daily-target">
+              <label for="targetWater">Água</label>
+              <input type="number" id="targetWater" min="0" step="0.1" value="2.5" onchange="saveBodyTargets()">
+              <small>Litros por dia (L/dia)</small>
+            </div>
+            <div class="daily-target">
+              <label for="targetCalories">Calorias</label>
+              <input type="number" id="targetCalories" min="0" step="10" value="1950" onchange="saveBodyTargets()">
+              <small>Quilocalorias por dia (kcal/dia)</small>
+            </div>
+          </div>
+          <p class="note">Metas nutricionais são referências ajustáveis, não prescrições. Adeque-as às suas necessidades e à orientação de profissional habilitado.</p>
+        </div>
+
+        <!-- Progresso de perda de peso -->
+        <div class="card card-highlight">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <h2 style="margin:0">Progresso de Perda de Peso</h2>
+            <span class="pill pill-gold" id="weightDeltaBadge">0,0 kg</span>
+          </div>
+          <div class="metrics-2" style="margin-bottom:10px">
+            <div class="metric">
+              <small>Peso atual</small>
+              <strong id="currentWeightDisplay">104,55 kg</strong>
+            </div>
+            <div class="metric" style="background:var(--gold-soft);border-color:#ead6aa">
+              <small>Peso-meta</small>
+              <strong id="weightGoalDisplay">Definir no Perfil</strong>
+            </div>
+            <div class="metric">
+              <small>Variação desde o início</small>
+              <strong id="weightLossTotalDisplay">0,00 kg</strong>
+              <small id="weightGoalProgressSub">Acompanhe sem pressa</small>
+            </div>
+          </div>
+          <div class="progress progress-gold"><span id="weightGoalBar"></span></div>
+          <h3 style="margin-top:14px">Evolução do peso</h3>
+          <div class="weight-chart-wrap">
+            <div id="weightHistoryChart" class="weight-chart-empty">Registre seu peso para visualizar a evolução ao longo do tempo.</div>
+          </div>
+        </div>
+
+        <!-- Consumo de água diário -->
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <h2 style="margin:0">Consumo de Água Hoje</h2>
+            <span class="pill" id="waterMlBadge">0 / 2.500 ml</span>
+          </div>
+          <div class="metrics-2" style="margin-bottom:8px">
+            <div class="metric">
+              <small>Ingerido hoje</small>
+              <strong id="waterCurrentLiters">0,00 L</strong>
+              <small id="waterPctLabel">0% da meta diária</small>
+            </div>
+            <div class="metric">
+              <small>Meta diária (ml)</small>
+              <input type="number" id="waterGoalInput" min="500" step="100" value="2500" style="min-height:38px;padding:6px 10px;margin-top:4px;font-weight:700" onchange="saveWaterState()">
+            </div>
+          </div>
+          <div class="progress"><span id="waterProgressBar"></span></div>
+          <div class="row" style="margin-top:10px">
+            <button type="button" class="btn btn-secondary" onclick="addWaterAmount(250)">+ 250 ml</button>
+            <button type="button" class="btn btn-secondary" onclick="addWaterAmount(500)">+ 500 ml</button>
+            <button type="button" class="btn" onclick="resetWaterToday()">Zerar hoje</button>
+          </div>
+        </div>
+
+        <!-- Planejador de jejum -->
+        <div class="card">
+          <h2>Planejador de Jejum</h2>
+          <p class="muted">Opcional. Não compensa exageros e não é obrigatório para emagrecer.</p>
+          <div class="row">
+            <div>
+              <label for="fastStart">Início</label>
+              <input type="time" id="fastStart" value="19:00">
+            </div>
+            <div>
+              <label for="fastEnd">Término</label>
+              <input type="time" id="fastEnd" value="09:00">
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button type="button" class="btn" onclick="calcFast()">Calcular</button>
+            <button type="button" class="btn btn-secondary" onclick="setFast(12)">12h</button>
+            <button type="button" class="btn btn-secondary" onclick="setFast(14)">14h</button>
+            <button type="button" class="btn btn-secondary" onclick="setFast(16)">16h</button>
+          </div>
+          <div class="timer-big" id="fastDuration">14h 00min</div>
+          <p class="muted" id="fastInfo">Referência de planejamento, não meta obrigatória.</p>
+          <div class="note">Hidrate-se com água, chá ou café sem açúcar. Interrompa se houver tontura, tremor ou mal-estar. Contraindicado sem avaliação em gestação, amamentação, histórico de transtorno alimentar ou uso de hipoglicemiantes.</div>
+        </div>
+
+        <!-- Acompanhamento de alimentação e cardápio -->
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <h2 style="margin:0">Alimentação e Cardápio</h2>
+            <span class="pill pill-gold" id="dietAdherenceBadge">0 / 4 refeições</span>
+          </div>
+          <p class="muted">Marque as refeições alinhadas ao seu planejamento hoje:</p>
+          <div class="check-item"><input type="checkbox" id="m1"><label for="m1"><b>09h — Café da manhã:</b> 2 ovos mexidos, 2 fatias integrais, fruta e iogurte proteico.</label></div>
+          <div class="check-item"><input type="checkbox" id="m2"><label for="m2"><b>12h30 — Almoço:</b> Proteína magra, arroz, feijão, salada, legumes e fio de azeite.</label></div>
+          <div class="check-item"><input type="checkbox" id="m3"><label for="m3"><b>16h — Lanche:</b> Iogurte natural, fruta, aveia e chia.</label></div>
+          <div class="check-item"><input type="checkbox" id="m4"><label for="m4"><b>18h30 — Jantar:</b> Proteína, carboidrato moderado (batata/mandioca/arroz), legumes e salada.</label></div>
+
+          <label for="mealNoteInput">Registro rápido de refeição ou observação alimentar</label>
+          <div class="row">
+            <input id="mealNoteInput" placeholder="Ex.: Almocei frango grelhado, feijão e salada">
+            <button type="button" class="btn" onclick="addMealLog()">Salvar refeição</button>
+          </div>
+          <div id="mealLogHistory" style="margin-top:8px"></div>
+          <div class="note">Não é necessário eliminar arroz, feijão ou frutas. Regularidade e porções importam mais do que alimentos “proibidos”.</div>
+        </div>
+
+        <!-- Acompanhamento de exercícios -->
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <h2 style="margin:0">Exercícios e Movimento</h2>
+            <span class="pill" id="exerciseTotalMinutesPill">0 min hoje</span>
+          </div>
+          <div class="check-item"><input type="checkbox" id="walk"><label for="walk"><b>Caminhada:</b> 20–30 min, 4 dias/semana, conforme tolerância.</label></div>
+          <div class="check-item"><input type="checkbox" id="strength"><label for="strength"><b>Fortalecimento:</b> 2 dias/semana com exercícios adaptados.</label></div>
+          <div class="check-item"><input type="checkbox" id="mobility"><label for="mobility"><b>Mobilidade:</b> alongamentos leves e confortáveis.</label></div>
+
+          <div class="row" style="margin-top:8px">
+            <div>
+              <label for="exerciseTypeInput">Atividade</label>
+              <input id="exerciseTypeInput" placeholder="Ex.: Caminhada ao ar livre">
+            </div>
+            <div>
+              <label for="exerciseDurationInput">Duração (min)</label>
+              <input type="number" id="exerciseDurationInput" min="1" placeholder="25">
+            </div>
+          </div>
+          <div style="margin-top:10px">
+            <button type="button" class="btn" style="width:100%" onclick="addExerciseLog()">Registrar exercício</button>
+          </div>
+          <div id="exerciseLogHistory" style="margin-top:8px"></div>
+        </div>
+
+        <!-- Acompanhamento corporal -->
+        <div class="card">
+          <h2>Registro de Peso e Medidas</h2>
+          <div class="row">
+            <div>
+              <label for="weight">Peso hoje (kg)</label>
+              <input type="number" id="weight" step="0.1" placeholder="104.5">
+            </div>
+            <div>
+              <label for="waist">Cintura (cm)</label>
+              <input type="number" id="waist" step="0.1" placeholder="Opcional">
+            </div>
+          </div>
+          <div style="margin-top:10px">
+            <button type="button" class="btn" style="width:100%" onclick="saveMeasures()">Salvar registro corporal</button>
+          </div>
+          <p class="muted" id="measureStatus" style="margin-top:6px"></p>
+          <div id="measureHistory"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ABA 3: MENTE (LIBERDADE DIGITAL, SOS, GATILHOS, EMOÇÕES)            -->
+      <!-- =================================================================== -->
+      <section id="tab-mente" class="tab-view" aria-label="Saúde Mental e Liberdade">
+        <div class="card card-highlight">
+          <h2>Liberdade dos Vícios &amp; Constância</h2>
+          <p class="muted">Cada dia livre fortalece novos hábitos. Se houver deslize, registre como aprendizado e recomece sem culpa destrutiva.</p>
+          <div class="metrics-2" style="margin-top:10px">
+            <div class="metric">
+              <small>Dias seguidos</small>
+              <strong id="freedomStreak">0 dias</strong>
+              <small>Progresso atual</small>
+            </div>
+            <div class="metric" style="background:var(--gold-soft);border-color:#ead6aa">
+              <small>Melhor marca</small>
+              <strong id="freedomBest" style="color:#7d5613">0 dias</strong>
+              <small>Recorde pessoal</small>
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button type="button" class="btn" onclick="incrementFreedomDay()">+1 dia de firmeza</button>
+            <button type="button" class="btn btn-secondary" onclick="gentleResetFreedom()">Recomeçar com aprendizado</button>
+          </div>
+          <div style="margin-top:8px">
+            <button type="button" class="btn btn-danger" style="width:100%" onclick="openEmergencyModal()">🛡️ Sentindo impulso agora? Abrir SOS 10 min</button>
+          </div>
+        </div>
+
+
+        <!-- Hábitos saudáveis e constância -->
+        <div class="card card-highlight" id="healthyHabitsCard">
+          <h2>🌱 Hábitos Saudáveis</h2>
+          <p class="muted">Marque os hábitos que praticou hoje. A constância é construída passo a passo: o dia conta quando você registra pelo menos um hábito.</p>
+          <div class="metrics-2" style="margin-top:10px">
+            <div class="metric">
+              <small>Constância atual</small>
+              <strong id="healthyHabitStreak">0 dias</strong>
+              <small>Dias consecutivos com registro</small>
+            </div>
+            <div class="metric" style="background:var(--gold-soft);border-color:#ead6aa">
+              <small>Melhor sequência</small>
+              <strong id="healthyHabitBest">0 dias</strong>
+              <small>Seu recorde</small>
+            </div>
+          </div>
+          <div class="row" style="margin-top:12px;align-items:center">
+            <strong id="healthyHabitDate" style="font-size:.9rem">Hábitos de hoje</strong>
+            <span class="muted" id="healthyHabitCount">0 de 0 concluídos</span>
+          </div>
+          <div class="habit-progress"><span id="healthyHabitProgress" style="width:0%"></span></div>
+          <div id="healthyHabitList" class="healthy-habit-list"></div>
+          <div class="row" style="margin-top:12px;align-items:end">
+            <div style="flex:1">
+              <label for="newHealthyHabit">Adicionar hábito</label>
+              <input id="newHealthyHabit" maxlength="70" placeholder="Ex.: alongar por 10 minutos">
+            </div>
+            <button type="button" class="btn" onclick="addHealthyHabit()">Adicionar</button>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <button type="button" class="btn btn-secondary" onclick="resetHealthyHabitsToday()">Desmarcar o dia</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>💡 Dica do MetanóIA</h2>
+          <div class="habit-tip">
+            <strong id="healthyHabitTipTitle">Pequenos passos, grandes mudanças</strong>
+            <p id="healthyHabitTipText">Escolha uma ação simples e possível para hoje.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" style="width:100%;margin-top:10px" onclick="showNextHealthyTip()">Ver outra dica</button>
+          <small class="muted" id="healthyHabitTipCounter" style="display:block;text-align:center;margin-top:6px"></small>
+        </div>
+
+        <!-- Higiene digital e metas semanais -->
+        <div class="card">
+          <h2>Higiene Digital e Metas de Redes</h2>
+          <div class="check-item"><input type="checkbox" id="d1"><label for="d1">Primeiros 30 min da manhã sem redes sociais</label></div>
+          <div class="check-item"><input type="checkbox" id="d2"><label for="d2">Notificações não essenciais desativadas</label></div>
+          <div class="check-item"><input type="checkbox" id="d3"><label for="d3">Celular longe da cama ao dormir</label></div>
+          <div class="check-item"><input type="checkbox" id="d4"><label for="d4">Atividade prazerosa offline realizada hoje</label></div>
+          <div class="check-item"><input type="checkbox" id="d5"><label for="d5">Sem telas 30–60 min antes de dormir</label></div>
+
+          <div class="row" style="margin-top:8px">
+            <div>
+              <label for="socialLimitGoal">Meta diária de redes (min)</label>
+              <input type="number" id="socialLimitGoal" min="0" placeholder="Ex.: 45" onchange="saveDigitalGoals()">
+            </div>
+            <div>
+              <label for="socialActualToday">Usado hoje (min)</label>
+              <input type="number" id="socialActualToday" min="0" placeholder="Ex.: 30" onchange="saveDigitalGoals()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Gatilhos e horários vulneráveis -->
+        <div class="card">
+          <h2>Gatilhos &amp; Horários Vulneráveis</h2>
+          <label for="vulnerableHours">Horários e locais de maior vulnerabilidade</label>
+          <input id="vulnerableHours" placeholder="Ex.: 22h30–00h30 no quarto, cansada ou sozinha">
+
+          <label for="triggers">Gatilhos emocionais frequentes</label>
+          <textarea id="triggers" placeholder="Ex.: tédio, ansiedade, solidão, frustração..."></textarea>
+
+          <label for="replacement">Meu plano de emergência (10–20 min)</label>
+          <textarea id="replacement" placeholder="Ex.: abrir SOS 10 min, beber água gelada, caminhar, orar, ler..."></textarea>
+
+          <div style="margin-top:10px">
+            <button type="button" class="btn" style="width:100%" onclick="saveMindPlan()">Salvar plano de proteção</button>
+          </div>
+          <p class="muted" id="mindStatus" style="margin-top:6px"></p>
+        </div>
+
+        <!-- Diário de emoções e vitórias -->
+        <div class="card">
+          <h2>Diário de Emoções e Vitórias</h2>
+          <div class="row">
+            <div>
+              <label for="mood">Como estou hoje?</label>
+              <select id="mood">
+                <option>Bem e tranquila</option>
+                <option>Motivada</option>
+                <option>Grata e em paz</option>
+                <option>Ansiosa</option>
+                <option>Cansada</option>
+                <option>Triste</option>
+                <option>Sobrecarregada</option>
+              </select>
+            </div>
+            <div>
+              <label for="entryType">Categoria</label>
+              <select id="entryType">
+                <option value="Vitória">🌟 Vitória</option>
+                <option value="Emoção">💭 Emoção</option>
+                <option value="Aprendizado">🌱 Aprendizado</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="journal">Registro de hoje</label>
+          <textarea id="journal" placeholder="Escreva uma vitória, sentimento ou aprendizado de hoje..."></textarea>
+
+          <div style="margin-top:10px">
+            <button type="button" class="btn" style="width:100%" onclick="addMindJournalEntry()">Adicionar ao histórico</button>
+          </div>
+          <div id="mindJournalHistory" style="margin-top:8px"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ABA 4: FÉ (DEVOCIONAL 365, ORAÇÃO, LEITURA BÍBLICA, FAVORITOS)      -->
+      <!-- =================================================================== -->
+      <section id="tab-fe" class="tab-view" aria-label="Vida Espiritual">
+        <div class="card card-highlight">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <h2 style="margin:0">Jornada Bíblica 365 Dias</h2>
+            <span class="pill" id="devDayLabel">Dia 1 de 365</span>
+          </div>
+
+          <div class="row" style="margin-bottom:8px">
+            <button type="button" class="btn btn-secondary" onclick="changeDevotionalDay(-1)">← Anterior</button>
+            <button type="button" class="btn btn-secondary" onclick="resetDevotionalToToday()">Hoje</button>
+            <button type="button" class="btn btn-secondary" onclick="changeDevotionalDay(1)">Próximo →</button>
+          </div>
+
+          <div class="quote">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px">
+              <span class="muted" id="devDateLabel">Leitura do dia</span>
+              <button type="button" class="btn btn-gold" style="min-height:34px;padding:4px 10px;font-size:0.78rem" onclick="toggleFavoriteVerse()" id="favVerseBtn">⭐ Favoritar leitura</button>
+            </div>
+            <h3 id="dailyVerseRef" style="font-size:1rem">Leitura bíblica do dia</h3>
+            <p id="dailyVerseReflection" style="margin:4px 0 0"></p>
+          </div>
+          <p class="note">O plano contém 365 leituras de capítulos bíblicos distintos, não transcrições de versículos. Consulte o capítulo na tradução escolhida e use a reflexão como apoio pessoal.</p>
+
+          <div class="quote" style="background:#eef7f3;border-left-color:var(--green2);margin-bottom:0">
+            <span class="muted" id="recoveryDayLabel">Mensagem de fortalecimento 1 de 365</span>
+            <p id="dailyRecoveryMessage" style="font-weight:650;margin:4px 0 0"></p>
+          </div>
+        </div>
+
+        <!-- Devocional completo estruturado -->
+        <div class="card">
+          <h2>Meu Devocional de Hoje</h2>
+          <p class="muted">Silêncio (2m) → Leitura (4m) → Reflexão (4m) → Oração (3m) → Prática.</p>
+
+          <label for="reading">Passagem lida hoje</label>
+          <input id="reading" placeholder="Ex.: Salmo 23 ou Filipenses 4:4-9">
+
+          <label for="reflection">Reflexão sobre o versículo</label>
+          <textarea id="reflection" placeholder="O que Deus falou ao meu coração hoje?"></textarea>
+
+          <label for="practicalApp">Aplicação prática para o dia</label>
+          <input id="practicalApp" placeholder="Ex.: Agir com paciência e guardar meus olhos das telas">
+
+          <label for="prayer">Oração diária</label>
+          <textarea id="prayer" placeholder="Peça direção, domínio próprio e sabedoria..."></textarea>
+
+          <label for="gratitude">Agradecimentos</label>
+          <textarea id="gratitude" style="min-height:64px" placeholder="3 motivos de gratidão hoje..."></textarea>
+
+          <div style="margin-top:10px">
+            <button type="button" class="btn" style="width:100%" onclick="saveCompleteDevotional()">Salvar devocional no histórico</button>
+          </div>
+          <p class="muted" id="devStatus" style="margin-top:6px"></p>
+        </div>
+
+        <!-- Plano de leitura bíblica -->
+        <div class="card">
+          <h2>Plano de Leitura Bíblica</h2>
+          <div class="check-item"><input type="checkbox" id="bp1"><label for="bp1">Evangelhos (Mateus, Marcos, Lucas, João)</label></div>
+          <div class="check-item"><input type="checkbox" id="bp2"><label for="bp2">Salmos (Oração, confiança e louvor)</label></div>
+          <div class="check-item"><input type="checkbox" id="bp3"><label for="bp3">Provérbios (Sabedoria e domínio próprio)</label></div>
+          <div class="check-item"><input type="checkbox" id="bp4"><label for="bp4">Cartas de Paulo (Romanos, Gálatas, Efésios, Filipenses)</label></div>
+          <div class="check-item"><input type="checkbox" id="bp5"><label for="bp5">Atos e Cartas Gerais (Tiago, Pedro, 1 João)</label></div>
+        </div>
+
+        <!-- Favoritos e Histórico -->
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <h2 style="margin:0">Leituras e Dicas Favoritas</h2>
+            <span class="pill pill-gold" id="favoritesCountPill">⭐ 0</span>
+          </div>
+          <div id="favoritesList"><p class="muted">Nenhum item favoritado ainda.</p></div>
+
+          <h2 style="margin-top:16px">Histórico de Devocionais</h2>
+          <div id="devotionalHistoryList"><p class="muted">Seus devocionais salvos aparecerão aqui.</p></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ABA 5: DADOS (ESTATÍSTICAS, RELATÓRIO SEMANAL/MENSAL, BACKUP)      -->
+      <!-- =================================================================== -->
+      <section id="tab-dados" class="tab-view" aria-label="Estatísticas e Relatórios">
+        <div class="card">
+          <h2>Configuração da Jornada</h2>
+          <label for="journeyStartDate">Data de início dos 365 dias</label>
+          <input type="date" id="journeyStartDate" onchange="saveJourneyStart()">
+
+          <div class="metric" style="margin-top:12px">
+            <small>Total de dias concluídos registrados</small>
+            <strong id="completedDaysTotal">0 dias</strong>
+          </div>
+          <div id="completedDaysHistory" style="margin-top:8px"></div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <h2 style="margin:0">Relatório Semanal e Mensal</h2>
+            <button type="button" class="btn btn-secondary" style="min-height:36px;padding:6px 11px;font-size:0.8rem" onclick="copyMonthlyReport()">📋 Copiar</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Indicador</th>
+                  <th>Frequência</th>
+                  <th>Status Atual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Peso</strong></td><td>Semanal</td><td id="repWeight">104,55 kg</td></tr>
+                <tr><td><strong>Cintura</strong></td><td>Mensal</td><td id="repWaist">Aguardando</td></tr>
+                <tr><td><strong>Água</strong></td><td>Diário</td><td id="repWater">0 / 2.500 ml</td></tr>
+                <tr><td><strong>Alimentação</strong></td><td>Consistência</td><td id="repDiet">0/4 refeições</td></tr>
+                <tr><td><strong>Atividade</strong></td><td>Dias / Min</td><td id="repActivity">0 min hoje</td></tr>
+                <tr><td><strong>Higiene digital</strong></td><td>Tempo</td><td id="repDigital">Sem meta</td></tr>
+                <tr><td><strong>Devocional</strong></td><td>Dias</td><td id="repDevotional">0 salvos</td></tr>
+                <tr><td><strong>Hábitos</strong></td><td>Conclusão</td><td id="repHabits">0% (0 pts)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="metrics-2" style="margin-top:12px">
+            <div class="metric">
+              <small>Últimos 7 dias</small>
+              <strong id="weeklyReportSummary" style="font-size:0.96rem">Calculando…</strong>
+              <small id="weeklyReportDetail">Hábitos e dias registrados</small>
+            </div>
+            <div class="metric" style="background:var(--gold-soft);border-color:#ead6aa">
+              <small>Últimos 30 dias</small>
+              <strong id="monthlyReportSummary" style="font-size:0.96rem;color:#7d5613">Calculando…</strong>
+              <small id="monthlyReportDetail">Hábitos e dias registrados</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Backup e Restauração Local</h2>
+          <p class="muted">Seus dados ficam no armazenamento local deste navegador e não são enviados automaticamente. O armazenamento local não é criptografado: proteja o acesso ao aparelho e mantenha um backup JSON em local seguro.</p>
+          <div class="row" style="margin-top:10px">
+            <button type="button" class="btn" onclick="exportBackup()">⬇️ Exportar JSON</button>
+            <button type="button" class="btn btn-secondary" onclick="triggerImport()">⬆️ Restaurar JSON</button>
+            <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
+          </div>
+          <div class="note">Aviso: O MetanóIA é um aplicativo pessoal de organização e autocuidado. Não substitui acompanhamento médico, nutricional ou psicológico profissional.</div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ABA 6: CONQUISTAS (MEDALHAS E MARCOS DE 365 DIAS)                   -->
+      <!-- =================================================================== -->
+      <section id="tab-conquistas" class="tab-view" aria-label="Conquistas e Medalhas">
+        <div class="card card-highlight achievement-overview">
+          <h2>🏆 Minhas Conquistas</h2>
+          <p class="muted">Cada passo importa. Acompanhe seu crescimento no corpo, na mente e no espírito.</p>
+          <div class="achievement-total"><strong id="achievementTotalPct">0%</strong><span id="achievementTotalCount">0 de 34 conquistas desbloqueadas</span></div>
+          <div class="achievement-track"><span id="achievementTotalBar"></span></div>
+        </div>
+        <div class="achievement-categories">
+          <button type="button" class="achievement-category active" data-ach-category="corpo" onclick="showAchievementCategory('corpo')"><span>💪 Corpo</span><b id="achievementCorpoPct">0%</b><small id="achievementCorpoCount">0/11</small><i><span id="achievementCorpoBar"></span></i></button>
+          <button type="button" class="achievement-category" data-ach-category="mente" onclick="showAchievementCategory('mente')"><span>🧠 Mente</span><b id="achievementMentePct">0%</b><small id="achievementMenteCount">0/11</small><i><span id="achievementMenteBar"></span></i></button>
+          <button type="button" class="achievement-category" data-ach-category="espirito" onclick="showAchievementCategory('espirito')"><span>✝️ Espírito</span><b id="achievementEspiritoPct">0%</b><small id="achievementEspiritoCount">0/12</small><i><span id="achievementEspiritoBar"></span></i></button>
+        </div>
+        <div class="card">
+          <div class="row" style="justify-content:space-between;align-items:center"><h2 id="achievementCategoryTitle" style="margin:0">💪 Conquistas do Corpo</h2><span class="pill" id="achievementCategoryProgress">0/11</span></div>
+          <p class="muted" id="achievementCategoryDescription">Saúde, movimento e cuidado diário.</p>
+          <div id="achievementCategoryList" class="achievement-list"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ABA 7: CHAT IA (MENTOR METANÓIA CONVERSACIONAL)                     -->
+      <!-- =================================================================== -->
+      <section id="tab-chat" class="tab-view" aria-label="Chatbot Mentor MetanóIA">
+        <div class="card card-highlight">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <div>
+              <h2 style="margin:0">Chatbot Mentor MetanóIA</h2>
+              <span class="muted" style="font-size:0.78rem">Mentor inteligente • corpo, mente, disciplina e fé • API OpenAI</span>
+            </div>
+            <button type="button" class="btn btn-secondary" style="min-height:34px;padding:4px 10px;font-size:0.76rem" onclick="clearChatHistory()">Limpar</button>
+          </div>
+
+          <div class="chat-chips" aria-label="Sugestões rápidas de conversa">
+            <button type="button" class="chat-chip" onclick="sendQuickPrompt('Estou sentindo um gatilho forte agora, me ajude a atravessar isso.')">🛡️ Estou com gatilho agora</button>
+            <button type="button" class="chat-chip" onclick="sendQuickPrompt('Analise meu progresso de hoje e me dê um conselho prático.')">📊 Analisar meu progresso</button>
+            <button type="button" class="chat-chip" onclick="sendQuickPrompt('Me sugira um ajuste simples para minha alimentação, água e jejum hoje.')">🥗 Ajustar corpo e água</button>
+            <button type="button" class="chat-chip" onclick="sendQuickPrompt('Me traga uma reflexão bíblica curta para fortalecer meu domínio próprio.')">📖 Reflexão bíblica</button>
+          </div>
+
+          <div class="chat-box" id="chatMessagesContainer" aria-live="polite"></div>
+
+          <form onsubmit="handleChatSubmit(event)" style="display:flex;gap:8px;align-items:flex-end">
+            <textarea id="chatInput" rows="2" style="min-height:48px;max-height:110px;flex:1" placeholder="Converse com o Mentor MetanóIA..."></textarea>
+            <button type="submit" class="btn" id="chatSendBtn" style="min-height:48px;padding:0 16px">Enviar</button>
+          </form>
+          <p class="note">Ao enviar uma mensagem, o texto e um resumo dos dados selecionados do seu aplicativo serão enviados ao servidor MetanóIA e à OpenAI para gerar a resposta. O histórico do chat permanece salvo neste aparelho. Não substitui atendimento médico ou psicológico.</p>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ABA 8: MEU PERFIL (DADOS PESSOAIS, METAS E PROPÓSITO)               -->
+      <!-- =================================================================== -->
+      <section id="tab-perfil" class="tab-view" aria-label="Meu Perfil Pessoal">
+        <div class="card card-highlight">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <h2 style="margin:0">Meu Perfil MetanóIA</h2>
+            <span class="pill pill-gold">Personalização</span>
+          </div>
+
+          <div class="profile-icon-showcase">
+            <span class="metanoia-app-icon" aria-hidden="true">
+              <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="64" cy="64" r="54" stroke="#C5A568" stroke-width="5"/>
+            <path d="M64 27c-7 0-13 5.7-13 12.8S57 53 64 53s13-6.1 13-13.2S71 27 64 27Z" fill="#244B3C"/>
+            <path d="M64 56v13" stroke="#244B3C" stroke-width="5" stroke-linecap="round"/>
+            <path d="M59 68C44 51 29 53 23 58c4 20 18 34 36 35M69 68c15-17 30-15 36-10-4 20-18 34-36 35" stroke="#244B3C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M64 70c-12 10-17 23-17 34 7-3 13-8 17-15 4 7 10 12 17 15 0-11-5-24-17-34Z" fill="#78947A" stroke="#244B3C" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M64 85v22" stroke="#C5A568" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+            </span>
+            <div>
+              <strong style="display:block;color:#102636;font-size:0.94rem">Metanoia • Transforme Sua Mente</strong>
+              <span class="muted" style="font-size:0.78rem;display:block">Mente renovada, fé firme, órbita de transformação e Palavra viva.</span>
+            </div>
+          </div>
+
+          <p class="muted">Configure seus dados para personalizar a saudação, as referências de saúde e as orientações do Mentor MetanóIA. Seus registros permanecem neste aparelho.</p>
+
+          <label for="profName">Nome ou apelido</label>
+          <input id="profName" placeholder="Como gostaria de ser chamado(a)?">
+
+          <div class="row">
+            <div>
+              <label for="profAge">Idade (anos)</label>
+              <input type="number" id="profAge" placeholder="Ex.: 32">
+            </div>
+            <div>
+              <label for="profSex">Referência metabólica</label>
+              <select id="profSex">
+                <option value="F">Feminino</option>
+                <option value="M">Masculino</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="profInitialWeight">Peso inicial (kg)</label>
+              <input type="number" step="0.05" id="profInitialWeight" placeholder="104.55">
+            </div>
+            <div>
+              <label for="profTargetWeight">Peso desejado (kg)</label>
+              <input type="number" step="0.1" id="profTargetWeight" placeholder="Ex.: 80.0">
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="profHeight">Altura (cm)</label>
+              <input type="number" id="profHeight" placeholder="162">
+            </div>
+            <div>
+              <label for="profCalories">Meta calórica (kcal)</label>
+              <input type="number" id="profCalories" placeholder="1950">
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="profProtein">Meta de proteína</label>
+              <input id="profProtein" placeholder="110–125 g/dia">
+            </div>
+            <div>
+              <label for="profBible">Tradução bíblica pref.</label>
+              <select id="profBible">
+                <option value="NVI">NVI (Nova Versão Internacional)</option>
+                <option value="ARA">ARA (Almeida Revista e Atualizada)</option>
+                <option value="NTLH">NTLH (Linguagem de Hoje)</option>
+                <option value="NVT">NVT (Nova Versão Transformadora)</option>
+                <option value="ACF">ACF (Almeida Corrigida Fiel)</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="profGoals">Principais objetivos de transformação (físico, mental, espiritual)</label>
+          <textarea id="profGoals" placeholder="Ex.: Emagrecer com saúde, vencer a ansiedade e telas à noite, manter constância na oração diária..."></textarea>
+
+          <label for="profPurpose">Meu "Porquê" — Propósito maior desta jornada</label>
+          <textarea id="profPurpose" placeholder="Ex.: Ter mais saúde, clareza mental e presença plena para minha família e meu propósito em Deus."></textarea>
+
+          <div class="row" style="margin-top:12px">
+            <button type="button" class="btn" onclick="saveUserProfile()">💾 Salvar meu perfil</button>
+            <button type="button" class="btn btn-secondary" onclick="recalculateProfileMetabolism()">🧮 Recalcular basal</button>
+          </div>
+          <p class="muted" id="profileStatus" style="margin-top:8px"></p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- NAVEGAÇÃO INFERIOR FIXA (7 ABAS ESTILO APP NATIVO) -->
+    <nav class="bottom-nav" aria-label="Menu inferior do aplicativo">
+      <button type="button" class="nav-tab active" data-tab="tab-inicio" onclick="switchTab('tab-inicio')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+        <span>Início</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="tab-fisico" onclick="switchTab('tab-fisico')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.5-3.5 8-7.2 8-11.5A4.5 4.5 0 0 0 12 6.8 4.5 4.5 0 0 0 4 9.5C4 13.8 7.5 17.5 12 21Z"/></svg>
+        <span>Corpo</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="tab-mente" onclick="switchTab('tab-mente')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a7 7 0 0 0-7 7c0 2.7 1.5 5 3.8 6.2L9 19h6l.2-2.8A7 7 0 0 0 19 10a7 7 0 0 0-7-7Zm-2 19h4"/></svg>
+        <span>Mente</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="tab-fe" onclick="switchTab('tab-fe')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Zm0 0v16"/></svg>
+        <span>Espírito</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="tab-conquistas" onclick="switchTab('tab-conquistas')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8 4h8v4a4 4 0 0 1-8 0V4Zm-3 1h3v2a3 3 0 0 1-3-2Zm14 0h-3v2a3 3 0 0 0 3-2ZM12 12v5m-4 3h8"/></svg>
+        <span>Conquistas</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="tab-chat" onclick="switchTab('tab-chat')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6 2.6-3.5A8 8 0 1 1 20 12a8 8 0 0 1-8 8H4Z"/></svg>
+        <span>Chat</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="tab-dados" onclick="switchTab('tab-dados')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
+        <span>Dados</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL SOS / PAUSA GUIADA DE 10 MINUTOS -->
+  <div id="emergencyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="emergencyTitle">
+    <div class="modal-sheet">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <span class="pill" style="background:var(--rose);color:var(--rose-ink);border-color:#ebc4bd">🛡️ SOS MetanóIA • 10 Minutos</span>
+        <button type="button" class="btn btn-secondary" style="min-height:36px;padding:6px 12px" onclick="closeEmergencyModal()">Fechar</button>
+      </div>
+      <h2 id="emergencyTitle" style="font-size:1.25rem">Interrompa o Piloto Automático</h2>
+      <p class="muted">Você só precisa atravessar os próximos 10 minutos com consciência. O impulso é uma onda passageira.</p>
+
+      <div class="quote" style="background:#eef7f3;border-left-color:var(--green2);margin:10px 0">
+        <strong style="color:var(--green);font-size:0.82rem">✨ Lembrete do seu plano pessoal:</strong>
+        <p id="sosPersonalReminder" style="margin:4px 0 0;font-size:0.85rem"></p>
+      </div>
+
+      <div style="text-align:center;background:var(--mint);padding:16px;border-radius:18px;margin:10px 0">
+        <div class="timer-big" id="modalPauseTimer" style="font-size:2.4rem;margin:0">10:00</div>
+        <div class="muted" id="modalBreathCue" style="font-weight:650;color:var(--green);margin-top:4px">Inspire por 4s • Segure 4s • Solte em 6s</div>
+        <div class="row" style="margin-top:10px">
+          <button type="button" class="btn" onclick="startOrToggleModalTimer()" id="modalStartBtn">Iniciar cronômetro</button>
+          <button type="button" class="btn btn-secondary" onclick="resetModalTimer()">Reiniciar</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="step-pill active" id="estep1"><strong>1. Pare e nomeie (0–2 min):</strong> Afaste o celular agora. Diga: "Sinto um impulso, mas ele não manda em mim."</div>
+        <div class="step-pill" id="estep2"><strong>2. Mude de ambiente (2–4 min):</strong> Levante-se, beba um copo de água gelada e lave o rosto.</div>
+        <div class="step-pill" id="estep3"><strong>3. Respire e ore (4–7 min):</strong> Faça 5 respirações profundas e peça serenidade a Deus.</div>
+        <div class="step-pill" id="estep4"><strong>4. Ação substituta (7–10 min):</strong> Caminhe, leia um livro ou converse com alguém de confiança.</div>
+      </div>
+
+      <div class="quote" style="margin-bottom:0">
+        “Deus é fiel e não permitirá que vocês sejam tentados além do que podem suportar.” — 1 Coríntios 10:13
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL DE LEMBRETES -->
+  <div id="remindersModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="remindersTitle" onclick="if(event.target===this)closeRemindersModal()">
+    <div class="modal-sheet">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="pill pill-gold">🔔 Organização e constância</span>
+        <button type="button" class="btn btn-secondary" style="min-height:36px;padding:6px 12px" onclick="closeRemindersModal()">Fechar</button>
+      </div>
+      <h2 id="remindersTitle" style="font-size:1.25rem;margin:4px 0">Meus lembretes</h2>
+      <p class="muted" style="font-size:.8rem;margin:0">Planeje suas atividades e acompanhe o que precisa ser feito.</p>
+      <div class="reminder-notice" id="reminderPermissionInfo">As notificações dependem da permissão do navegador. Para receber avisos, mantenha o MetanóIA aberto. Em modo offline ou com a página fechada, o navegador pode não executar os lembretes.</div>
+      <form class="reminder-form" id="reminderForm" onsubmit="saveReminderFromForm(event)">
+        <input type="hidden" id="reminderEditId">
+        <label>Atividade
+          <input id="reminderTitleInput" type="text" maxlength="90" placeholder="Ex.: Fazer caminhada" required>
+        </label>
+        <label>Descrição (opcional)
+          <textarea id="reminderDescriptionInput" maxlength="300" placeholder="Detalhes ou observações"></textarea>
+        </label>
+        <label>Data
+          <input id="reminderDateInput" type="date" required>
+        </label>
+        <label>Horário
+          <input id="reminderTimeInput" type="time" required>
+        </label>
+        <div class="row" style="gap:8px">
+          <button class="btn" type="submit" id="reminderSaveBtn">＋ Salvar lembrete</button>
+          <button class="btn btn-secondary" type="button" onclick="resetReminderForm()">Limpar</button>
+        </div>
+      </form>
+      <div class="row" style="justify-content:space-between;align-items:center;margin:8px 0">
+        <strong style="color:var(--green);font-size:.9rem">Sua agenda</strong>
+        <button type="button" class="btn btn-secondary" style="min-height:34px;padding:6px 10px;font-size:.72rem" onclick="requestReminderPermission()">Ativar notificações</button>
+      </div>
+      <div id="reminderList" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    // Lembretes: dados independentes para preservar as demais informações do aplicativo.
+    const REMINDERS_STORAGE_KEY = 'metanoia_reminders_v1';
+    let reminderCheckTimer = null;
+    let reminderNotified = new Set();
+
+    function loadReminders() {
+      try {
+        const value = JSON.parse(localStorage.getItem(REMINDERS_STORAGE_KEY) || '[]');
+        return Array.isArray(value) ? value.filter(x => x && x.id && x.title && x.datetime) : [];
+      } catch (e) { return []; }
+    }
+    let remindersData = loadReminders();
+
+    function persistReminders() {
+      try {
+        localStorage.setItem(REMINDERS_STORAGE_KEY, JSON.stringify(remindersData));
+        updateReminderBadge();
+      } catch (e) { showToast('Não foi possível salvar os lembretes neste dispositivo.'); }
+    }
+    function reminderDate(dateTime) {
+      const d = new Date(dateTime);
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+    function formatReminderDate(dateTime) {
+      const d = reminderDate(dateTime);
+      return d ? d.toLocaleString('pt-BR', { weekday:'short', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }) : 'Data inválida';
+    }
+    function updateReminderBadge() {
+      const now = Date.now();
+      const count = remindersData.filter(r => !r.done && reminderDate(r.datetime) && reminderDate(r.datetime).getTime() >= now).length;
+      const badge = $('reminderCount');
+      if (badge) {
+        badge.textContent = count > 99 ? '99+' : String(count);
+        badge.style.display = count ? 'inline-flex' : 'none';
+      }
+    }
+    function openRemindersModal() {
+      if (!$('remindersModal')) return;
+      $('remindersModal').classList.add('open');
+      renderReminders();
+      if (!$('reminderDateInput').value) {
+        const d = new Date();
+        $('reminderDateInput').value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      }
+      if (!$('reminderTimeInput').value) $('reminderTimeInput').value = '09:00';
+      updateReminderPermissionInfo();
+    }
+    function closeRemindersModal() {
+      $('remindersModal')?.classList.remove('open');
+    }
+    function resetReminderForm() {
+      $('reminderForm')?.reset();
+      $('reminderEditId').value = '';
+      $('reminderSaveBtn').textContent = '＋ Salvar lembrete';
+      const d = new Date();
+      $('reminderDateInput').value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      $('reminderTimeInput').value = '09:00';
+    }
+    function saveReminderFromForm(event) {
+      event.preventDefault();
+      const title = $('reminderTitleInput').value.trim();
+      const description = $('reminderDescriptionInput').value.trim();
+      const date = $('reminderDateInput').value;
+      const time = $('reminderTimeInput').value;
+      if (!title || !date || !time) return;
+      const datetime = `${date}T${time}:00`;
+      if (!reminderDate(datetime) || reminderDate(datetime).getTime() <= Date.now()) {
+        alert('Escolha uma data e horário futuros.');
+        return;
+      }
+      const editId = $('reminderEditId').value;
+      if (editId) {
+        const item = remindersData.find(r => r.id === editId);
+        if (item) Object.assign(item, { title, description, datetime, notified:false });
+      } else {
+        remindersData.push({ id:'rem-' + Date.now() + '-' + Math.random().toString(36).slice(2,7), title, description, datetime, done:false, notified:false, createdAt:new Date().toISOString() });
+      }
+      persistReminders();
+      resetReminderForm();
+      renderReminders();
+      showToast(editId ? 'Lembrete atualizado.' : 'Lembrete salvo.');
+      scheduleReminderChecks();
+    }
+    function editReminder(id) {
+      const item = remindersData.find(r => r.id === id);
+      if (!item) return;
+      const d = reminderDate(item.datetime);
+      $('reminderEditId').value = id;
+      $('reminderTitleInput').value = item.title;
+      $('reminderDescriptionInput').value = item.description || '';
+      $('reminderDateInput').value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      $('reminderTimeInput').value = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      $('reminderSaveBtn').textContent = 'Salvar alterações';
+      $('reminderTitleInput').focus();
+    }
+    function toggleReminderDone(id) {
+      const item = remindersData.find(r => r.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      persistReminders(); renderReminders();
+    }
+    function deleteReminder(id) {
+      if (!confirm('Excluir este lembrete?')) return;
+      remindersData = remindersData.filter(r => r.id !== id);
+      persistReminders(); renderReminders();
+      showToast('Lembrete excluído.');
+    }
+    function renderReminders() {
+      const list = $('reminderList');
+      if (!list) return;
+      updateReminderBadge();
+      const now = Date.now();
+      const sorted = [...remindersData].sort((a,b) => new Date(a.datetime)-new Date(b.datetime));
+      if (!sorted.length) {
+        list.innerHTML = '<div class="reminder-empty">Você ainda não tem lembretes.<br>Adicione sua primeira atividade acima.</div>';
+        return;
+      }
+      list.innerHTML = sorted.map(item => {
+        const dt = reminderDate(item.datetime);
+        const overdue = !item.done && dt && dt.getTime() < now;
+        const status = item.done ? 'Concluído' : overdue ? 'Atrasado' : dt && dt.getTime()-now < 86400000 ? 'Próximo' : 'Agendado';
+        return `<article class="reminder-item ${item.done?'done':overdue?'overdue':''}">
+          <div class="row" style="justify-content:space-between;gap:8px;align-items:flex-start">
+            <h3>${escapeHtml(item.title)}</h3><span class="pill" style="font-size:.65rem">${status}</span>
+          </div>
+          ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ''}
+          <div class="reminder-meta">🗓 ${formatReminderDate(item.datetime)}</div>
+          <div class="reminder-actions">
+            <button type="button" onclick="toggleReminderDone('${item.id}')">${item.done?'↶ Reabrir':'✓ Concluir'}</button>
+            <button type="button" onclick="editReminder('${item.id}')">✎ Editar</button>
+            <button type="button" class="danger" onclick="deleteReminder('${item.id}')">Excluir</button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+    async function requestReminderPermission() {
+      if (!('Notification' in window)) {
+        alert('Este navegador não oferece suporte a notificações. Seus lembretes continuarão salvos no aplicativo.');
+        return;
+      }
+      try {
+        const permission = await Notification.requestPermission();
+        updateReminderPermissionInfo();
+        if (permission === 'granted') {
+          showToast('Notificações ativadas neste navegador.');
+          checkDueReminders();
+        } else {
+          showToast('Permissão de notificações não concedida.');
+        }
+      } catch (e) {
+        alert('Não foi possível solicitar a permissão de notificações neste ambiente.');
+      }
+    }
+    function updateReminderPermissionInfo() {
+      const el = $('reminderPermissionInfo');
+      if (!el) return;
+      if (!('Notification' in window)) {
+        el.textContent = 'Este navegador não oferece notificações. Os lembretes ficam salvos no dispositivo e aparecem nesta agenda.';
+      } else if (Notification.permission === 'granted') {
+        el.textContent = 'Notificações permitidas. Para que os avisos sejam disparados no horário, mantenha esta página aberta. Com a página fechada, o navegador pode suspender a execução.';
+      } else if (Notification.permission === 'denied') {
+        el.textContent = 'As notificações estão bloqueadas nas permissões do navegador. Você pode alterar essa opção nas configurações do site.';
+      } else {
+        el.textContent = 'As notificações dependem da permissão do navegador. Para receber avisos, mantenha o MetanóIA aberto. Em modo offline ou com a página fechada, o navegador pode não executar os lembretes.';
+      }
+    }
+    function checkDueReminders() {
+      const now = Date.now();
+      let changed = false;
+      remindersData.forEach(item => {
+        const due = reminderDate(item.datetime);
+        if (!item.done && !item.notified && due && due.getTime() <= now && due.getTime() > now - 60000) {
+          item.notified = true; changed = true;
+          if ('Notification' in window && Notification.permission === 'granted') {
+            try {
+              const n = new Notification('Lembrete MetanóIA', { body:item.title, tag:item.id, icon:$('metanoiaAppleIcon')?.href });
+              n.onclick = () => { window.focus(); openRemindersModal(); n.close(); };
+            } catch (e) {}
+          } else {
+            showToast('⏰ Lembrete: ' + item.title);
+          }
+        }
+      });
+      if (changed) persistReminders();
+      updateReminderBadge();
+      if ($('remindersModal')?.classList.contains('open')) renderReminders();
+    }
+    function scheduleReminderChecks() {
+      if (reminderCheckTimer) clearInterval(reminderCheckTimer);
+      checkDueReminders();
+      reminderCheckTimer = setInterval(checkDueReminders, 15000);
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkDueReminders(); });
+    window.addEventListener('focus', checkDueReminders);
+    window.addEventListener('storage', event => {
+      if (event.key === REMINDERS_STORAGE_KEY) {
+        remindersData = loadReminders(); renderReminders();
+      }
+    });
+
+
+    function showToast(msg) {
+      const t = $('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.style.display = 'none';
+      }, 3200);
+    }
+
+    // Persistência segura em localStorage com recuperação de snapshot automático
+    function persist(key, value) {
+      try {
+        const fullKey = 'meuPlano_' + key;
+        localStorage.setItem(fullKey, JSON.stringify(value));
+        if (key !== 'v2_lastSnapshot') {
+          saveRecoverySnapshot(key, value);
+        }
+      } catch (e) {
+        showToast('Aviso: não foi possível salvar no navegador.');
+      }
+    }
+
+    function saveRecoverySnapshot(changedKey, changedVal) {
+      try {
+        const snap = JSON.parse(localStorage.getItem('meuPlano_v2_lastSnapshot') || '{}');
+        snap[changedKey] = changedVal;
+        snap._updatedAt = new Date().toISOString();
+        localStorage.setItem('meuPlano_v2_lastSnapshot', JSON.stringify(snap));
+      } catch (e) {
+        // Ignora falha de cota em snapshot auxiliar
+      }
+    }
+
+    function restore(key, fallback) {
+      try {
+        const fullKey = 'meuPlano_' + key;
+        const raw = localStorage.getItem(fullKey);
+        if (raw !== null) {
+          return JSON.parse(raw);
+        }
+        const snapRaw = localStorage.getItem('meuPlano_v2_lastSnapshot');
+        if (snapRaw) {
+          const snap = JSON.parse(snapRaw);
+          if (snap && Object.prototype.hasOwnProperty.call(snap, key)) {
+            localStorage.setItem(fullKey, JSON.stringify(snap[key]));
+            return snap[key];
+          }
+        }
+        return fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function getTodayISOKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO ENTRE ABAS (ESTILO APP NATIVO)
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(sec => {
+        sec.classList.toggle('active', sec.id === tabId);
+      });
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      persist('v2_activeTab', tabId);
+      if (tabId === 'tab-conquistas') renderAchievements();
+      if (tabId === 'tab-chat') {
+        const box = $('chatMessagesContainer');
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // PERFIL DO USUÁRIO
+    // =========================================================================
+    const defaultProfile = {
+      name: '',
+      age: 32,
+      sex: 'F',
+      initialWeight: 104.55,
+      targetWeight: '',
+      height: 162,
+      calories: 1950,
+      protein: '110–125 g/dia',
+      bible: 'NVI',
+      goals: '',
+      purpose: ''
+    };
+
+    function getUserProfile() {
+      return { ...defaultProfile, ...(restore('v2_userProfile', {})) };
+    }
+
+    function loadProfileForm() {
+      const p = getUserProfile();
+      if ($('profName')) $('profName').value = p.name || '';
+      if ($('profAge')) $('profAge').value = p.age || '';
+      if ($('profSex')) $('profSex').value = p.sex || 'F';
+      if ($('profInitialWeight')) $('profInitialWeight').value = p.initialWeight ?? 104.55;
+      if ($('profTargetWeight')) $('profTargetWeight').value = p.targetWeight ?? '';
+      if ($('profHeight')) $('profHeight').value = p.height ?? 162;
+      if ($('profCalories')) $('profCalories').value = p.calories ?? 1950;
+      if ($('profProtein')) $('profProtein').value = p.protein || '110–125 g/dia';
+      if ($('profBible')) $('profBible').value = p.bible || 'NVI';
+      if ($('profGoals')) $('profGoals').value = p.goals || '';
+      if ($('profPurpose')) $('profPurpose').value = p.purpose || '';
+    }
+
+    function saveUserProfile() {
+      const p = {
+        name: ($('profName')?.value || '').trim(),
+        age: parseInt($('profAge')?.value, 10) || 32,
+        sex: $('profSex')?.value || 'F',
+        initialWeight: parseFloat($('profInitialWeight')?.value) || 104.55,
+        targetWeight: $('profTargetWeight')?.value !== '' ? parseFloat($('profTargetWeight').value) : '',
+        height: parseFloat($('profHeight')?.value) || 162,
+        calories: parseInt($('profCalories')?.value, 10) || 1950,
+        protein: ($('profProtein')?.value || '110–125 g/dia').trim(),
+        bible: $('profBible')?.value || 'NVI',
+        goals: ($('profGoals')?.value || '').trim(),
+        purpose: ($('profPurpose')?.value || '').trim()
+      };
+      persist('v2_userProfile', p);
+      applyUserProfileToUI();
+      if ($('profileStatus')) $('profileStatus').textContent = 'Perfil salvo com sucesso neste aparelho.';
+      showToast('Perfil MetanóIA atualizado!');
+    }
+
+    function recalculateProfileMetabolism() {
+      const w = parseFloat($('profInitialWeight')?.value) || 104.55;
+      const h = parseFloat($('profHeight')?.value) || 162;
+      const age = parseInt($('profAge')?.value, 10) || 32;
+      const sex = $('profSex')?.value || 'F';
+      const bmr = sex === 'M'
+        ? Math.round(10 * w + 6.25 * h - 5 * age + 5)
+        : Math.round(10 * w + 6.25 * h - 5 * age - 161);
+      const tdee = Math.round(bmr * 1.375);
+      const suggestedTarget = Math.max(1200, Math.round((tdee - 445) / 10) * 10);
+      if ($('profCalories')) $('profCalories').value = suggestedTarget;
+      saveUserProfile();
+      showToast(`Basal estimado: ${bmr} kcal • Gasto: ${tdee} kcal`);
+    }
+
+    function applyUserProfileToUI() {
+      const p = getUserProfile();
+      const firstName = p.name ? p.name.split(/\s+/)[0] : 'Perfil';
+      const initial = firstName ? firstName.charAt(0).toUpperCase() : 'M';
+      if ($('headerAvatarInitial')) $('headerAvatarInitial').textContent = initial;
+      if ($('headerProfileName')) $('headerProfileName').textContent = firstName;
+      if ($('headerGreetingSub')) {
+        $('headerGreetingSub').textContent = p.name
+          ? `Olá, ${firstName} • Transforme sua mente`
+          : 'Transforme sua mente • Corpo, mente e espírito';
+      }
+
+      const w = Number(p.initialWeight) || 104.55;
+      const h = Number(p.height) || 162;
+      const age = Number(p.age) || 32;
+      const bmr = p.sex === 'M'
+        ? Math.round(10 * w + 6.25 * h - 5 * age + 5)
+        : Math.round(10 * w + 6.25 * h - 5 * age - 161);
+      const tdee = Math.round(bmr * 1.375);
+
+      if ($('physInitialWeight')) $('physInitialWeight').textContent = `${w.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kg`;
+      if ($('physHeight')) $('physHeight').textContent = `${h} cm`;
+      if ($('physBmr')) $('physBmr').textContent = `${bmr.toLocaleString('pt-BR')} kcal`;
+      if ($('physTdee')) $('physTdee').textContent = `${tdee.toLocaleString('pt-BR')} kcal`;
+      if ($('physCalorieTargetPill')) $('physCalorieTargetPill').textContent = `Meta provisória: ~${Number(p.calories || 1950).toLocaleString('pt-BR')} kcal`;
+      if ($('physProteinTargetPill')) $('physProteinTargetPill').textContent = `Proteína: ${p.protein || '110–125 g/dia'}`;
+      const savedTargets = restore('bodyTargets', null);
+      if (!savedTargets || savedTargets.calories === undefined) {
+        if ($('targetCalories')) $('targetCalories').value = Number(p.calories || 1950);
+      }
+
+      renderWeightLossProgress();
+      updateDashboardStats();
+    }
+
+    // =========================================================================
+    // DICA DO DIA METANÓIA (365 DICAS ÚNICAS, 1 POR DIA DO ANO)
+    // =========================================================================
+    const aiTips365 = [
+      { pillar: 'Renovação da Mente', title: 'Comece o dia antes do feed', body: 'Nos primeiros 20 minutos ao acordar, evite abrir redes sociais. Dê espaço para sua respiração, água e intenção do dia antes de absorver o ruído do mundo.' },
+      { pillar: 'Corpo e Energia', title: 'Água antes do primeiro café', body: 'Beber 300 a 500 ml de água logo ao despertar ajuda na reidratação após o sono e sinaliza cuidado prático com o corpo desde a primeira hora.' },
+      { pillar: 'Liberdade Digital', title: 'Impulso não é ordem', body: 'Quando surgir vontade de rolar a tela ou buscar estímulos rápidos, reconheça o desconforto emocional por trás do impulso e adie por 10 minutos.' },
+      { pillar: 'Fé e Constância', title: 'Pequena fidelidade diária', body: 'Transformação espiritual e de hábitos raramente acontece num salto único; ela se consolida na repetição serena de escolhas alinhadas ao que você crê.' },
+      { pillar: 'Alimentação Consciente', title: 'Coma sem pressa e sem culpa', body: 'Mastigue com calma, perceba a saciedade e lembre-se de que uma refeição fora do plano não estraga sua semana — o próximo prato é um recomeço simples.' },
+      { pillar: 'Sono e Recuperação', title: 'Proteja a última hora da noite', body: 'Reduzir telas brilhantes 45 minutos antes de dormir melhora a qualidade do descanso e diminui a vulnerabilidade a impulsos noturnos.' },
+      { pillar: 'Movimento Gradual', title: 'A melhor caminhada é a possível hoje', body: 'Não espere ter uma hora livre ou energia máxima: 15 a 25 minutos de caminhada leve já ativam a circulação e clareiam a mente.' },
+      { pillar: 'Regulação Emocional', title: 'Dê nome ao que você sente', body: 'Cansaço, solidão, tédio e ansiedade costumam se disfarçar de urgência. Nomear a emoção tira parte da força automática do impulso.' },
+      { pillar: 'Disciplina Gentil', title: 'Substitua rigidez por constância', body: 'Planos rígidos demais costumam quebrar no primeiro imprevisto. Ajuste a rota com firmeza e bondade para continuar amanhã.' },
+      { pillar: 'Propósito e Foco', title: 'Volte ao seu porquê', body: 'Quando a motivação oscilar, lembre-se de por que você iniciou: cuidar do corpo, pacificar a mente e caminhar com integridade.' }
+    ];
+
+    function getFull365Tips() {
+      const pillars = [
+        'Renovação da Mente', 'Corpo e Energia', 'Liberdade Digital', 'Fé e Constância',
+        'Alimentação Consciente', 'Sono e Recuperação', 'Movimento Gradual',
+        'Regulação Emocional', 'Disciplina Gentil', 'Propósito e Foco'
+      ];
+      const dailyActions = [
+        'Escolha uma prioridade e conclua cinco minutos dela.', 'Faça uma pausa curta antes de abrir qualquer aplicativo.',
+        'Prepare uma garrafa de água e deixe-a visível.', 'Caminhe por dez minutos em ritmo confortável.',
+        'Organize o ambiente em que costuma estudar ou descansar.', 'Escreva uma frase sobre o que deseja proteger hoje.',
+        'Faça uma refeição sem telas e observe sua saciedade.', 'Desative uma notificação que não seja essencial.',
+        'Separe o celular da cama antes de dormir.', 'Leia um trecho bíblico e registre uma aplicação prática.',
+        'Converse com alguém sem consultar o telefone durante o encontro.', 'Identifique um gatilho e escolha uma resposta alternativa.',
+        'Alongue o corpo por alguns minutos.', 'Anote uma vitória pequena que quase passou despercebida.',
+        'Defina um horário para encerrar as redes sociais.', 'Faça uma tarefa simples antes de consumir conteúdo.',
+        'Reserve dois minutos para respirar com calma.', 'Planeje a próxima refeição com tranquilidade.',
+        'Troque a rolagem automática por leitura ou música escolhida.', 'Relembre seu propósito e transforme-o em uma ação possível.',
+        'Peça apoio quando perceber que está sobrecarregada.', 'Prepare uma atividade offline para o período da noite.',
+        'Observe sua emoção sem se julgar.', 'Faça uma caminhada curta ao ar livre, se possível.',
+        'Escolha um limite realista em vez de uma regra impossível.', 'Agradeça por algo específico do seu dia.',
+        'Deixe o espaço de descanso mais acolhedor e livre de telas.', 'Comece pela tarefa mais importante, em uma etapa pequena.',
+        'Faça uma pausa para perceber sua respiração e postura.', 'Revise o que funcionou ontem e repita uma parte.',
+        'Escolha um conteúdo que edifique em vez de navegar sem intenção.', 'Faça uma oração breve antes de iniciar uma tarefa difícil.',
+        'Dê preferência à regularidade, não à intensidade.', 'Registre uma dificuldade e o que ela ensinou.',
+        'Proteja os primeiros minutos da manhã de notificações.', 'Encerre o dia com uma intenção simples para amanhã.',
+        'Reconheça o progresso sem exigir perfeição.'
+      ];
+      return Array.from({ length: 365 }, (_, i) => {
+        const base = aiTips365[i % aiTips365.length];
+        const action = dailyActions[Math.floor(i / aiTips365.length)];
+        return {
+          pillar: pillars[i % pillars.length],
+          title: i < aiTips365.length ? base.title : `${base.title} • Prática ${Math.floor(i / aiTips365.length) + 1}`,
+          body: i < aiTips365.length ? base.body : `${base.body} Prática de hoje: ${action}`
+        };
+      });
+    }
+
+    const fullAiTips365 = getFull365Tips();
+
+    function getTodayDayIndex365() {
+      return Math.min(364, Math.max(0, getJourneyDayNumber() - 1));
+    }
+
+    function renderAiTipOfTheDay() {
+      const idx = getTodayDayIndex365();
+      const tip = fullAiTips365[idx];
+      const favs = restore('v2_favorites', []);
+      const isFav = favs.some(f => f.type === 'dica' && f.day === idx + 1);
+
+      if ($('aiTipDayBadge')) $('aiTipDayBadge').textContent = `Dia ${idx + 1}/365`;
+      if ($('aiTipPillarBadge')) $('aiTipPillarBadge').textContent = tip.pillar;
+      if ($('aiTipTitle')) $('aiTipTitle').textContent = tip.title;
+      if ($('aiTipBody')) $('aiTipBody').textContent = tip.body;
+      if ($('aiTipFavBtn')) $('aiTipFavBtn').textContent = isFav ? '★' : '☆';
+    }
+
+    function toggleFavoriteCurrentAiTip() {
+      const idx = getTodayDayIndex365();
+      const tip = fullAiTips365[idx];
+      const id = `dica-dia-${idx + 1}`;
+      let favs = restore('v2_favorites', []);
+      const exists = favs.some(f => f.id === id);
+      if (exists) {
+        favs = favs.filter(f => f.id !== id);
+        showToast('Dica removida dos favoritos.');
+      } else {
+        favs.unshift({
+          id,
+          type: 'dica',
+          day: idx + 1,
+          ref: `Dica MetanóIA • Dia ${idx + 1} (${tip.pillar})`,
+          text: `${tip.title}: ${tip.body}`
+        });
+        showToast('Dica do dia salva nos favoritos!');
+      }
+      persist('v2_favorites', favs);
+      renderAiTipOfTheDay();
+      renderFavorites();
+    }
+
+    function openChatWithTodayTip() {
+      const idx = getTodayDayIndex365();
+      const tip = fullAiTips365[idx];
+      switchTab('tab-chat');
+      const prompt = `Hoje é o Dia ${idx + 1}/365 e a Dica do Dia MetanóIA é "${tip.title}" (${tip.pillar}): "${tip.body}". Como posso aplicar isso hoje na minha rotina?`;
+      sendQuickPrompt(prompt);
+    }
+
+    // =========================================================================
+    // HÁBITOS DIÁRIOS (9 HÁBITOS COM PONTUAÇÃO)
+    // =========================================================================
+    const habitIds = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'h8', 'h9'];
+    const dailyCheckIds = ['walk', 'strength', 'mobility', 'd1', 'd2', 'd3', 'd4', 'd5', 'bp1', 'bp2', 'bp3', 'bp4', 'bp5'];
+
+    function getDailyChecksKey(dateKey = getTodayISOKey()) {
+      return 'v2_dailyChecks_' + dateKey;
+    }
+
+    function saveDailyCheck(id, checked) {
+      const key = getDailyChecksKey();
+      const state = restore(key, {});
+      state[id] = Boolean(checked);
+      persist(key, state);
+      persist('check_' + id, Boolean(checked)); // Compatibilidade com versões anteriores
+      updateDashboardStats();
+    }
+
+    function updateHabits() {
+      let pts = 0;
+      let maxPts = 0;
+      let doneCount = 0;
+
+      habitIds.forEach(id => {
+        const el = $(id);
+        if (!el) return;
+        const p = Number(el.dataset.pts || 10);
+        maxPts += p;
+        if (el.checked) {
+          pts += p;
+          doneCount += 1;
+        }
+      });
+
+      const pct = maxPts > 0 ? Math.round((pts / maxPts) * 100) : 0;
+      if ($('habitScoreBadge')) $('habitScoreBadge').textContent = `${pts} / ${maxPts} pts`;
+      if ($('habitProgressBar')) $('habitProgressBar').style.width = pct + '%';
+      if ($('habitSummaryText')) $('habitSummaryText').textContent = `${doneCount} de ${habitIds.length} hábitos (${pct}%)`;
+      if ($('kpiHabitsPct')) $('kpiHabitsPct').textContent = pct + '%';
+      if ($('kpiHabitPtsSub')) $('kpiHabitPtsSub').textContent = `${pts} / ${maxPts} pts`;
+      if ($('repHabits')) $('repHabits').textContent = `${pct}% (${pts} pts)`;
+
+      const states = habitIds.map(id => Boolean($(id) && $(id).checked));
+      const todayKey = getTodayISOKey();
+      persist('v2_habits9_' + todayKey, states);
+      persist('v2_habits9_date', todayKey);
+      persist('v2_habits9', states); // Mantém compatibilidade com versões anteriores
+      updateDashboardStats();
+      renderPeriodReports();
+      checkAchievements();
+    }
+
+    function resetHabitsToday() {
+      habitIds.forEach(id => {
+        if ($(id)) $(id).checked = false;
+      });
+      updateHabits();
+      showToast('Checklist de hoje reiniciado.');
+    }
+
+    function markDayCompleted() {
+      const completed = restore('v2_completedDays', []);
+      const today = getTodayISOKey();
+      if (!completed.includes(today)) {
+        completed.unshift(today);
+        persist('v2_completedDays', completed);
+      }
+      renderCompletedDays();
+      updateDashboardStats();
+      renderPeriodReports();
+      checkAchievements();
+      showToast('Dia registrado na sua jornada de 365 dias!');
+    }
+
+    function renderCompletedDays() {
+      const completed = restore('v2_completedDays', []);
+      if ($('completedDaysTotal')) {
+        $('completedDaysTotal').textContent = `${completed.length} ${completed.length === 1 ? 'dia' : 'dias'}`;
+      }
+      if ($('completedDaysHistory')) {
+        $('completedDaysHistory').innerHTML = completed.length
+          ? completed.slice(0, 6).map(d => {
+              const label = /^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(d + 'T12:00:00').toLocaleDateString('pt-BR') : d;
+              return `<span class="pill" style="margin:3px 4px 0 0">✅ ${escapeHtml(label)}</span>`;
+            }).join('')
+          : '<p class="muted">Nenhum dia concluído registrado ainda.</p>';
+      }
+    }
+
+    // =========================================================================
+    // PAINEL DE EVOLUÇÃO 365 DIAS E ÁREAS
+    // =========================================================================
+    function getJourneyDayNumber() {
+      const startStr = $('journeyStartDate')?.value || restore('v2_journeyStart', getTodayISOKey());
+      const startParts = startStr.split('-').map(Number);
+      if (startParts.length !== 3 || startParts.some(isNaN)) return 1;
+      const startUtc = Date.UTC(startParts[0], startParts[1] - 1, startParts[2]);
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+      const diff = Math.floor((todayUtc - startUtc) / 86400000) + 1;
+      return Math.min(365, Math.max(1, diff));
+    }
+
+    function saveJourneyStart() {
+      const val = $('journeyStartDate')?.value || getTodayISOKey();
+      persist('v2_journeyStart', val);
+      updateDashboardStats();
+      showToast('Data de início da jornada atualizada.');
+    }
+
+    function updateDashboardStats() {
+      const dayNum = getJourneyDayNumber();
+      const dayPct = ((dayNum / 365) * 100).toFixed(1);
+      if ($('journeyDayBadge')) $('journeyDayBadge').textContent = `Dia ${dayNum} de 365`;
+      if ($('kpiJourneyDays')) $('kpiJourneyDays').textContent = `${dayNum} / 365`;
+      if ($('kpiJourneyPct')) $('kpiJourneyPct').textContent = `${dayPct}% concluído`;
+
+      const h1 = Boolean($('h1')?.checked);
+      const h2 = Boolean($('h2')?.checked);
+      const h3 = Boolean($('h3')?.checked);
+      const h4 = Boolean($('h4')?.checked);
+      const h5 = Boolean($('h5')?.checked);
+      const h6 = Boolean($('h6')?.checked);
+      const h7 = Boolean($('h7')?.checked);
+      const h8 = Boolean($('h8')?.checked);
+      const h9 = Boolean($('h9')?.checked);
+
+      const walk = Boolean($('walk')?.checked);
+      const strength = Boolean($('strength')?.checked);
+      const mobility = Boolean($('mobility')?.checked);
+      const d1 = Boolean($('d1')?.checked);
+      const d2 = Boolean($('d2')?.checked);
+      const d3 = Boolean($('d3')?.checked);
+      const d4 = Boolean($('d4')?.checked);
+      const d5 = Boolean($('d5')?.checked);
+      const bpCount = ['bp1', 'bp2', 'bp3', 'bp4', 'bp5'].filter(id => Boolean($(id)?.checked)).length;
+      const devHistory = restore('v2_devotionalHistory', []);
+      const todayKey = getTodayISOKey();
+      const devotionalDoneToday = devHistory.some(item => item.dateKey === todayKey);
+      const freedom = restore('v2_freedom', { streak: 0, best: 0 });
+      const waterState = getWaterStateToday();
+      const waterDone = waterState.ml >= waterState.goal;
+
+      const physScore = Math.min(100, Math.round(
+        ((h1 ? 22 : 0) + (h2 ? 24 : 0) + (h4 ? 22 : 0) + (waterDone ? 12 : 0) + ((walk ? 7 : 0) + (strength ? 7 : 0) + (mobility ? 6 : 0)))
+      ));
+
+      const discScore = Math.min(100, Math.round(
+        ((h3 ? 35 : 0) + (h8 ? 25 : 0) + (h9 ? 40 : 0))
+      ));
+
+      const mentalScore = Math.min(100, Math.round(
+        ((h5 ? 30 : 0) + (h6 ? 20 : 0) + ((d1 ? 6 : 0) + (d2 ? 6 : 0) + (d3 ? 6 : 0) + (d4 ? 6 : 0) + (d5 ? 6 : 0)) + Math.min(20, (freedom.streak || 0) * 2))
+      ));
+
+      const spiritScore = Math.min(100, Math.round(
+        ((h7 ? 45 : 0) + Math.min(25, bpCount * 5) + (devotionalDoneToday ? 30 : 0))
+      ));
+
+      if ($('areaPhysicalVal')) $('areaPhysicalVal').textContent = physScore + '%';
+      if ($('areaPhysicalBar')) $('areaPhysicalBar').style.width = physScore + '%';
+      if ($('areaDisciplineVal')) $('areaDisciplineVal').textContent = discScore + '%';
+      if ($('areaDisciplineBar')) $('areaDisciplineBar').style.width = discScore + '%';
+      if ($('areaMentalVal')) $('areaMentalVal').textContent = mentalScore + '%';
+      if ($('areaMentalBar')) $('areaMentalBar').style.width = mentalScore + '%';
+      if ($('areaSpiritualVal')) $('areaSpiritualVal').textContent = spiritScore + '%';
+      if ($('areaSpiritualBar')) $('areaSpiritualBar').style.width = spiritScore + '%';
+
+      const actToday = [walk, strength, mobility].filter(Boolean).length;
+      const exLogs = getTodayExerciseLogs();
+      const exMinToday = exLogs.reduce((acc, item) => acc + (Number(item.minutes) || 0), 0);
+      if ($('repActivity')) $('repActivity').textContent = `${exMinToday} min (${actToday}/3 rotinas)`;
+      if ($('repDevotional')) $('repDevotional').textContent = `${devHistory.length} salvos`;
+
+      const socialLimit = $('socialLimitGoal')?.value;
+      const socialActual = $('socialActualToday')?.value;
+      if ($('repDigital')) {
+        if (socialLimit || socialActual) {
+          $('repDigital').textContent = `${socialActual || 0}m / meta ${socialLimit || '—'}m`;
+        } else {
+          $('repDigital').textContent = 'Sem meta';
+        }
+      }
+    }
+
+    function renderPeriodReports() {
+      const completed = new Set(restore('v2_completedDays', []));
+      const summarize = days => {
+        const now = new Date();
+        const records = [];
+        for (let offset = 0; offset < days; offset++) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset, 12);
+          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const states = restore('v2_habits9_' + key, null);
+          if (Array.isArray(states)) {
+            const valid = states.slice(0, habitIds.length);
+            const done = valid.filter(Boolean).length;
+            records.push({ done, pct: Math.round((done / habitIds.length) * 100), completed: completed.has(key) });
+          }
+        }
+        const avg = records.length ? Math.round(records.reduce((sum, x) => sum + x.pct, 0) / records.length) : 0;
+        const daysDone = records.filter(x => x.completed).length;
+        return { avg, tracked: records.length, daysDone };
+      };
+      const week = summarize(7);
+      const month = summarize(30);
+      if ($('weeklyReportSummary')) $('weeklyReportSummary').textContent = `${week.avg}% médio`;
+      if ($('weeklyReportDetail')) $('weeklyReportDetail').textContent = `${week.tracked} dias registrados • ${week.daysDone} concluídos`;
+      if ($('monthlyReportSummary')) $('monthlyReportSummary').textContent = `${month.avg}% médio`;
+      if ($('monthlyReportDetail')) $('monthlyReportDetail').textContent = `${month.tracked} dias registrados • ${month.daysDone} concluídos`;
+    }
+
+    // =========================================================================
+    // CORPO: PROGRESSO DE PERDA DE PESO, ÁGUA, ALIMENTAÇÃO, EXERCÍCIO, JEJUM
+    // =========================================================================
+    function getBodyTargets() {
+      const saved = restore('bodyTargets', {});
+      const profile = getUserProfile();
+      return {
+        protein: saved.protein ?? '110–125',
+        carbs: saved.carbs ?? '',
+        fat: saved.fat ?? '',
+        water: saved.water ?? 2.5,
+        calories: saved.calories ?? Number(profile.calories || 1950)
+      };
+    }
+
+    function loadBodyTargets() {
+      const targets = getBodyTargets();
+      Object.entries({
+        targetProtein: targets.protein,
+        targetCarbs: targets.carbs,
+        targetFat: targets.fat,
+        targetWater: targets.water,
+        targetCalories: targets.calories
+      }).forEach(([id, value]) => {
+        if ($(id)) $(id).value = value;
+      });
+    }
+
+    function saveBodyTargets() {
+      const targets = {
+        protein: ($('targetProtein')?.value || '').trim(),
+        carbs: $('targetCarbs')?.value === '' ? '' : Number($('targetCarbs')?.value),
+        fat: $('targetFat')?.value === '' ? '' : Number($('targetFat')?.value),
+        water: $('targetWater')?.value === '' ? '' : Number($('targetWater')?.value),
+        calories: $('targetCalories')?.value === '' ? '' : Number($('targetCalories')?.value)
+      };
+      persist('bodyTargets', targets);
+      const waterMl = Number(targets.water);
+      if (Number.isFinite(waterMl) && waterMl > 0 && $('waterGoalInput')) {
+        $('waterGoalInput').value = Math.round(waterMl * 1000);
+        saveWaterState();
+      }
+      showToast('Metas diárias atualizadas!');
+    }
+
+    function calcFast() {
+      const startVal = $('fastStart')?.value || '19:00';
+      const endVal = $('fastEnd')?.value || '09:00';
+      const [sh, sm] = startVal.split(':').map(Number);
+      const [eh, em] = endVal.split(':').map(Number);
+      if ([sh, sm, eh, em].some(isNaN)) return;
+      let mins = (eh * 60 + em) - (sh * 60 + sm);
+      if (mins <= 0) mins += 1440;
+      if ($('fastDuration')) $('fastDuration').textContent = Math.floor(mins / 60) + 'h ' + String(mins % 60).padStart(2, '0') + 'min';
+      if ($('fastInfo')) {
+        $('fastInfo').textContent = mins / 60 > 16
+          ? 'Janela relativamente longa: não é necessário prolongar. Priorize sua saúde.'
+          : 'Use apenas se for confortável e adequado para você.';
+      }
+      persist('fast', { start: startVal, end: endVal });
+    }
+
+    function setFast(hours) {
+      const start = $('fastStart')?.value || '19:00';
+      const [h, m] = start.split(':').map(Number);
+      const end = (h * 60 + m + hours * 60) % 1440;
+      if ($('fastEnd')) $('fastEnd').value = String(Math.floor(end / 60)).padStart(2, '0') + ':' + String(end % 60).padStart(2, '0');
+      calcFast();
+    }
+
+    function renderWeightHistoryChart(initialW, measures) {
+      const host = $('weightHistoryChart');
+      if (!host) return;
+
+      const chronological = measures
+        .filter(m => typeof m.weight === 'number' && Number.isFinite(m.weight))
+        .map(m => ({ date: m.dateISO || m.date || '', weight: Number(m.weight) }))
+        .reverse();
+
+      const points = [{ date: 'Início', weight: initialW }, ...chronological];
+      // Remove duplicação visual caso o primeiro registro seja exatamente o peso inicial.
+      const unique = points.filter((p, i) => i === 0 || p.date !== points[i - 1].date || p.weight !== points[i - 1].weight);
+      if (unique.length < 2) {
+        host.className = 'weight-chart-empty';
+        host.textContent = 'Registre pelo menos um peso para visualizar a linha de evolução.';
+        return;
+      }
+
+      const W = 640, H = 230, left = 48, right = 18, top = 18, bottom = 42;
+      const values = unique.map(p => p.weight);
+      const min = Math.min(...values), max = Math.max(...values);
+      const pad = Math.max((max - min) * 0.18, 1);
+      const low = min - pad, high = max + pad;
+      const x = i => left + (unique.length === 1 ? 0 : i * (W - left - right) / (unique.length - 1));
+      const y = v => top + (high - v) * (H - top - bottom) / (high - low);
+      const coords = unique.map((p, i) => [x(i), y(p.weight)]);
+      const polyline = coords.map(c => c.join(',')).join(' ');
+      const grid = [0, 1, 2, 3].map(i => {
+        const gy = top + i * (H - top - bottom) / 3;
+        const val = high - i * (high - low) / 3;
+        return `<line x1="${left}" y1="${gy}" x2="${W-right}" y2="${gy}" stroke="#e5ece7" stroke-width="1"/><text x="${left-8}" y="${gy+4}" text-anchor="end" font-size="11" fill="#60706b">${val.toFixed(1).replace('.', ',')}</text>`;
+      }).join('');
+      const dots = coords.map((c, i) => `<circle cx="${c[0]}" cy="${c[1]}" r="4.5" fill="#276355" stroke="#fff" stroke-width="2"><title>${unique[i].date}: ${unique[i].weight.toFixed(1).replace('.', ',')} kg</title></circle>`).join('');
+      const firstLabel = unique[0].date === 'Início' ? 'Início' : unique[0].date;
+      const lastLabel = unique[unique.length - 1].date;
+      host.className = '';
+      host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de linhas da evolução do peso">
+        ${grid}
+        <polyline points="${polyline}" fill="none" stroke="#276355" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        ${dots}
+        <text x="${left}" y="${H-12}" font-size="11" fill="#60706b">${firstLabel}</text>
+        <text x="${W-right}" y="${H-12}" text-anchor="end" font-size="11" fill="#60706b">${lastLabel}</text>
+      </svg>`;
+    }
+
+    function renderWeightLossProgress() {
+      const profile = getUserProfile();
+      const initialW = Number(profile.initialWeight) || 104.55;
+      const measures = restore('measures', []);
+      const latestWithWeight = measures.find(m => typeof m.weight === 'number' && !isNaN(m.weight));
+      const currentW = latestWithWeight ? Number(latestWithWeight.weight) : initialW;
+      const diff = currentW - initialW; // positivo = ganho; negativo = perda
+
+      if ($('currentWeightDisplay')) {
+        $('currentWeightDisplay').textContent = `${currentW.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 })} kg`;
+      }
+
+      const signedDiff = diff > 0 ? `+${diff.toFixed(2).replace('.', ',')}` : diff < 0 ? `−${Math.abs(diff).toFixed(2).replace('.', ',')}` : '0,00';
+      const deltaText = diff > 0
+        ? `+${diff.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 })} kg`
+        : diff < 0
+          ? `−${Math.abs(diff).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 })} kg`
+          : '0,0 kg';
+      if ($('weightDeltaBadge')) $('weightDeltaBadge').textContent = deltaText;
+      if ($('weightLossTotalDisplay')) {
+        $('weightLossTotalDisplay').textContent = `${signedDiff} kg`;
+        $('weightLossTotalDisplay').style.color = diff > 0 ? '#842e23' : diff < 0 ? '#276355' : '#7d5613';
+      }
+      if ($('weightGoalProgressSub')) {
+        $('weightGoalProgressSub').textContent = diff > 0 ? 'Ganho em relação ao peso inicial' : diff < 0 ? 'Perda em relação ao peso inicial' : 'Peso igual ao ponto de partida';
+      }
+
+      const targetW = Number(profile.targetWeight);
+      if (targetW > 0) {
+        if ($('weightGoalDisplay')) $('weightGoalDisplay').textContent = `${targetW.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1})} kg`;
+        const totalChange = Math.abs(initialW - targetW);
+        const movedTowardGoal = targetW < initialW ? initialW - currentW : currentW - initialW;
+        const progress = initialW === targetW ? 100 : Math.min(100, Math.max(0, Math.round((movedTowardGoal / totalChange) * 100)));
+        if ($('weightGoalBar')) $('weightGoalBar').style.width = progress + '%';
+      } else {
+        if ($('weightGoalDisplay')) $('weightGoalDisplay').textContent = 'Definir no Perfil';
+        if ($('weightGoalBar')) $('weightGoalBar').style.width = '0%';
+      }
+
+      renderWeightHistoryChart(initialW, measures);
+
+      if ($('repWeight')) {
+        $('repWeight').textContent = `${currentW.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 })} kg (${deltaText})`;
+      }
+    }
+
+    function saveMeasures() {
+      const w = parseFloat($('weight')?.value);
+      const a = parseFloat($('waist')?.value);
+      if (!w && !a) {
+        if ($('measureStatus')) $('measureStatus').textContent = 'Informe ao menos peso ou medida abdominal.';
+        return;
+      }
+      const list = restore('measures', []);
+      list.unshift({
+        date: new Date().toLocaleDateString('pt-BR'),
+        dateISO: new Date().toISOString().slice(0, 10),
+        weight: !isNaN(w) ? w : null,
+        waist: !isNaN(a) ? a : null
+      });
+      persist('measures', list);
+      if ($('weight')) $('weight').value = '';
+      if ($('waist')) $('waist').value = '';
+      renderMeasures();
+      renderWeightLossProgress();
+      checkAchievements();
+      if ($('measureStatus')) $('measureStatus').textContent = 'Registro salvo com sucesso.';
+      showToast('Medida corporal salva!');
+    }
+
+    function renderMeasures() {
+      const list = restore('measures', []);
+      if ($('measureHistory')) {
+        $('measureHistory').innerHTML = list.slice(0, 6).map(x => `
+          <div class="history-item">
+            <span><strong>${x.date}</strong></span>
+            <span>${x.weight ? x.weight + ' kg' : ''}${x.weight && x.waist ? ' • ' : ''}${x.waist ? 'Cintura ' + x.waist + ' cm' : ''}</span>
+          </div>
+        `).join('');
+      }
+      const latestWaist = list.find(x => typeof x.waist === 'number' && !isNaN(x.waist));
+      if ($('repWaist')) {
+        $('repWaist').textContent = latestWaist ? `${latestWaist.waist} cm (${latestWaist.date})` : 'Aguardando';
+      }
+    }
+
+    // Consumo de água diário
+    function getWaterStateToday() {
+      const key = getTodayISOKey();
+      const saved = restore('v2_water_' + key, null);
+      const defaultGoal = Number($('waterGoalInput')?.value) || Number(restore('v2_waterGoal', 2500)) || 2500;
+      if (saved && typeof saved.ml === 'number') {
+        return { ml: saved.ml, goal: saved.goal || defaultGoal };
+      }
+      return { ml: 0, goal: defaultGoal };
+    }
+
+    function saveWaterState(customMl) {
+      const key = getTodayISOKey();
+      const goal = Math.max(500, Number($('waterGoalInput')?.value) || 2500);
+      const current = getWaterStateToday();
+      const ml = typeof customMl === 'number' ? Math.max(0, customMl) : current.ml;
+      persist('v2_waterGoal', goal);
+      persist('v2_water_' + key, { ml, goal });
+      checkAchievements();
+      renderWaterTracker();
+      updateDashboardStats();
+    }
+
+    function addWaterAmount(amount) {
+      const st = getWaterStateToday();
+      saveWaterState(st.ml + amount);
+      showToast(`+${amount} ml de água registrados!`);
+    }
+
+    function resetWaterToday() {
+      saveWaterState(0);
+      showToast('Consumo de água de hoje zerado.');
+    }
+
+    function renderWaterTracker() {
+      const st = getWaterStateToday();
+      if ($('waterGoalInput') && Number($('waterGoalInput').value) !== st.goal) {
+        $('waterGoalInput').value = st.goal;
+      }
+      const pct = Math.min(100, Math.round((st.ml / st.goal) * 100));
+      const liters = (st.ml / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if ($('waterMlBadge')) $('waterMlBadge').textContent = `${st.ml.toLocaleString('pt-BR')} / ${st.goal.toLocaleString('pt-BR')} ml`;
+      if ($('waterCurrentLiters')) $('waterCurrentLiters').textContent = `${liters} L`;
+      if ($('waterPctLabel')) $('waterPctLabel').textContent = `${pct}% da meta diária`;
+      if ($('waterProgressBar')) $('waterProgressBar').style.width = pct + '%';
+      if ($('repWater')) $('repWater').textContent = `${st.ml} / ${st.goal} ml (${pct}%)`;
+    }
+
+    // Alimentação e refeições
+    const mealCheckIds = ['m1', 'm2', 'm3', 'm4'];
+
+    function updateDietAdherence() {
+      const key = getTodayISOKey();
+      const states = mealCheckIds.map(id => Boolean($(id)?.checked));
+      const count = states.filter(Boolean).length;
+      persist('v2_mealsChecked_' + key, states);
+      if ($('dietAdherenceBadge')) $('dietAdherenceBadge').textContent = `${count} / 4 refeições`;
+      if ($('repDiet')) $('repDiet').textContent = `${count}/4 refeições hoje`;
+    }
+
+    function addMealLog() {
+      const note = ($('mealNoteInput')?.value || '').trim();
+      if (!note) {
+        showToast('Digite o que você comeu para registrar.');
+        return;
+      }
+      const list = restore('v2_mealLogs', []);
+      list.unshift({
+        date: new Date().toLocaleDateString('pt-BR'),
+        note
+      });
+      persist('v2_mealLogs', list);
+      if ($('mealNoteInput')) $('mealNoteInput').value = '';
+      renderMealLogs();
+      showToast('Refeição registrada!');
+    }
+
+    function renderMealLogs() {
+      const list = restore('v2_mealLogs', []);
+      if ($('mealLogHistory')) {
+        $('mealLogHistory').innerHTML = list.slice(0, 5).map(item => `
+          <div class="history-item">
+            <div><strong>${item.date}</strong><br>${escapeHtml(item.note)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Exercícios
+    function getTodayExerciseLogs() {
+      const todayStr = new Date().toLocaleDateString('pt-BR');
+      const todayKey = getTodayISOKey();
+      const list = restore('v2_exerciseLogs', []);
+      return list.filter(item => item.dateKey === todayKey || (!item.dateKey && item.date === todayStr));
+    }
+
+    function addExerciseLog() {
+      const type = ($('exerciseTypeInput')?.value || '').trim() || 'Atividade física';
+      const minutes = parseInt($('exerciseDurationInput')?.value, 10);
+      if (!minutes || minutes <= 0) {
+        showToast('Informe a duração em minutos.');
+        return;
+      }
+      const list = restore('v2_exerciseLogs', []);
+      list.unshift({
+        date: new Date().toLocaleDateString('pt-BR'),
+        dateKey: getTodayISOKey(),
+        type,
+        minutes
+      });
+      persist('v2_exerciseLogs', list);
+      if ($('exerciseTypeInput')) $('exerciseTypeInput').value = '';
+      if ($('exerciseDurationInput')) $('exerciseDurationInput').value = '';
+      renderExerciseLogs();
+      updateDashboardStats();
+      showToast(`Exercício (${minutes} min) registrado!`);
+    }
+
+    function renderExerciseLogs() {
+      const list = restore('v2_exerciseLogs', []);
+      const todayMin = getTodayExerciseLogs().reduce((acc, x) => acc + (Number(x.minutes) || 0), 0);
+      if ($('exerciseTotalMinutesPill')) $('exerciseTotalMinutesPill').textContent = `${todayMin} min hoje`;
+      if ($('exerciseLogHistory')) {
+        $('exerciseLogHistory').innerHTML = list.slice(0, 5).map(item => `
+          <div class="history-item">
+            <div><strong>${item.date}</strong> • ${escapeHtml(item.type)}</div>
+            <span class="pill">${item.minutes} min</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // MENTE: LIBERDADE, SOS 10 MIN, GATILHOS, EMOÇÕES
+    // =========================================================================
+    function renderFreedomCounter() {
+      const f = restore('v2_freedom', { streak: 0, best: 0 });
+      if ($('freedomStreak')) $('freedomStreak').textContent = `${f.streak || 0} ${(f.streak || 0) === 1 ? 'dia' : 'dias'}`;
+      if ($('freedomBest')) $('freedomBest').textContent = `${f.best || 0} ${(f.best || 0) === 1 ? 'dia' : 'dias'}`;
+    }
+
+    function incrementFreedomDay() {
+      const f = restore('v2_freedom', { streak: 0, best: 0 });
+      const today = getTodayISOKey();
+      if (f.lastCheckIn === today) {
+        showToast('O registro de hoje já foi feito. Amanhã você poderá atualizar a sequência.');
+        return;
+      }
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yesterdayKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+      f.streak = f.lastCheckIn === yesterdayKey ? (Number(f.streak) || 0) + 1 : 1;
+      f.best = Math.max(Number(f.best) || 0, f.streak);
+      f.lastCheckIn = today;
+      persist('v2_freedom', f);
+      renderFreedomCounter();
+      updateDashboardStats();
+      checkAchievements();
+      showToast('Registro de hoje salvo. Um passo de cada vez!');
+    }
+
+    function gentleResetFreedom() {
+      const f = restore('v2_freedom', { streak: 0, best: 0 });
+      if ((Number(f.streak)||0) > 0 || f.lastCheckIn) persist('v2_freedomRestarted', true);
+      f.streak = 0;
+      persist('v2_freedom', f);
+      renderFreedomCounter();
+      updateDashboardStats();
+      showToast('Contador zerado sem culpa. Cada recomeço importa!');
+    }
+
+    function saveDigitalGoals() {
+      const today = getTodayISOKey();
+      const actual = Math.max(0, Number($('socialActualToday')?.value) || 0);
+      persist('v2_socialLimit', $('socialLimitGoal')?.value || '');
+      persist('v2_socialActual_' + today, String(actual));
+      persist('v2_socialActualDate', today);
+      persist('v2_socialActual', String(actual)); // Compatibilidade
+      if ($('socialActualToday')) $('socialActualToday').value = actual;
+      updateDashboardStats();
+    }
+
+    function saveMindPlan() {
+      persist('v2_vulnerableHours', $('vulnerableHours')?.value || '');
+      persist('triggers', $('triggers')?.value || '');
+      persist('replacement', $('replacement')?.value || '');
+      if ($('mindStatus')) $('mindStatus').textContent = 'Plano de proteção salvo.';
+      showToast('Plano de proteção salvo!');
+    }
+
+    function addMindJournalEntry() {
+      const mood = $('mood')?.value || 'Bem e tranquila';
+      const entryType = $('entryType')?.value || 'Vitória';
+      const text = ($('journal')?.value || '').trim();
+      persist('mood', mood);
+      persist('journal', text);
+      if (!text) {
+        showToast('Escreva uma reflexão antes de adicionar ao histórico.');
+        return;
+      }
+      const list = restore('v2_mindJournal', []);
+      list.unshift({
+        date: new Date().toLocaleDateString('pt-BR'),
+        mood,
+        entryType,
+        text
+      });
+      persist('v2_mindJournal', list);
+      if ($('journal')) $('journal').value = '';
+      renderMindJournal();
+      showToast('Registro adicionado ao diário!');
+    }
+
+    function renderMindJournal() {
+      const list = restore('v2_mindJournal', []);
+      if ($('mindJournalHistory')) {
+        $('mindJournalHistory').innerHTML = list.slice(0, 6).map(item => `
+          <div class="history-item">
+            <div>
+              <strong>${escapeHtml(item.entryType)}</strong> • <span class="muted">${item.date} (${escapeHtml(item.mood)})</span>
+              <p style="margin:4px 0 0">${escapeHtml(item.text)}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Modal SOS 10 minutos
+    let modalSecondsLeft = 600;
+    let modalTimerInterval = null;
+
+    function openEmergencyModal() {
+      const profile = getUserProfile();
+      const repl = ($('replacement')?.value || restore('replacement', '') || '').trim();
+      const purpose = (profile.purpose || '').trim();
+      let reminder = repl || 'Afaste o celular por 10 minutos, beba água, respire fundo e faça uma caminhada curta.';
+      if (purpose) {
+        reminder += ` Seu porquê: "${purpose}"`;
+      }
+      if ($('sosPersonalReminder')) $('sosPersonalReminder').textContent = reminder;
+      if ($('emergencyModal')) $('emergencyModal').classList.add('open');
+    }
+
+    function closeEmergencyModal() {
+      if ($('emergencyModal')) $('emergencyModal').classList.remove('open');
+      clearInterval(modalTimerInterval);
+      modalTimerInterval = null;
+      if ($('modalStartBtn')) $('modalStartBtn').textContent = 'Iniciar cronômetro';
+    }
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateModalStepHighlight() {
+      const elapsed = 600 - modalSecondsLeft;
+      let activeStep = 1;
+      if (elapsed >= 420) activeStep = 4;
+      else if (elapsed >= 240) activeStep = 3;
+      else if (elapsed >= 120) activeStep = 2;
+
+      [1, 2, 3, 4].forEach(n => {
+        const el = $('estep' + n);
+        if (el) el.classList.toggle('active', n === activeStep);
+      });
+    }
+
+    function startOrToggleModalTimer() {
+      if (modalTimerInterval) {
+        clearInterval(modalTimerInterval);
+        modalTimerInterval = null;
+        if ($('modalStartBtn')) $('modalStartBtn').textContent = 'Retomar';
+        return;
+      }
+      if ($('modalStartBtn')) $('modalStartBtn').textContent = 'Pausar';
+      modalTimerInterval = setInterval(() => {
+        if (modalSecondsLeft <= 0) {
+          clearInterval(modalTimerInterval);
+          modalTimerInterval = null;
+          if ($('modalStartBtn')) $('modalStartBtn').textContent = 'Concluído!';
+          if ($('modalBreathCue')) $('modalBreathCue').textContent = 'Você atravessou os 10 minutos com firmeza!';
+          showToast('Pausa de 10 minutos concluída!');
+          return;
+        }
+        modalSecondsLeft -= 1;
+        if ($('modalPauseTimer')) $('modalPauseTimer').textContent = formatMMSS(modalSecondsLeft);
+        updateModalStepHighlight();
+      }, 1000);
+    }
+
+    function resetModalTimer() {
+      clearInterval(modalTimerInterval);
+      modalTimerInterval = null;
+      modalSecondsLeft = 600;
+      if ($('modalPauseTimer')) $('modalPauseTimer').textContent = '10:00';
+      if ($('modalStartBtn')) $('modalStartBtn').textContent = 'Iniciar cronômetro';
+      if ($('modalBreathCue')) $('modalBreathCue').textContent = 'Inspire por 4s • Segure 4s • Solte em 6s';
+      updateModalStepHighlight();
+    }
+
+    // =========================================================================
+    // FÉ: DEVOCIONAL 365, ORAÇÃO, LEITURA BÍBLICA, FAVORITOS E HISTÓRICO
+    // =========================================================================
+    // Plano de leitura com 365 capítulos distintos. A referência indica o capítulo inteiro,
+    // não um versículo isolado; isso evita apresentar repetições como se fossem leituras novas.
+    const readingPlanBooks = [
+      ['Salmos', 150], ['Provérbios', 31], ['Eclesiastes', 12],
+      ['Mateus', 28], ['Marcos', 16], ['Lucas', 24], ['João', 21], ['Atos', 28],
+      ['Romanos', 16], ['1 Coríntios', 16], ['2 Coríntios', 13], ['Gálatas', 6], ['Efésios', 4]
+    ];
+    const readingPlan365 = readingPlanBooks.flatMap(([book, chapters]) =>
+      Array.from({ length: chapters }, (_, i) => `${book} ${i + 1}`)
+    ).slice(0, 365);
+
+    const reflectionPrompts = [
+      'Observe o que esta leitura revela sobre confiança e cuidado. Qual atitude concreta pode expressar isso hoje?',
+      'Identifique uma ideia que merece permanecer com você. Como ela pode orientar uma decisão prática?',
+      'Leia com calma e perceba o convite à sabedoria. Que escolha pequena pode aproximar sua rotina desse princípio?',
+      'Reflita sobre perseverança sem perfeccionismo. Qual é o próximo passo possível, mesmo que seja pequeno?',
+      'Pense em como esta passagem conversa com suas relações. Existe alguém a quem você pode oferecer atenção ou bondade?',
+      'Anote uma palavra ou ensinamento que chamou sua atenção e transforme-o em uma oração simples.',
+      'Considere o que precisa ser deixado para trás e o que vale a pena cultivar a partir desta leitura.'
+    ];
+
+    const devotional365 = readingPlan365.map((ref, i) => ({
+      ref,
+      reflection: `${reflectionPrompts[i % reflectionPrompts.length]} Leitura de hoje: ${ref}.`
+    }));
+
+    const recoveryOpeners = [
+      'Sua mudança não depende de um dia perfeito.',
+      'Um impulso é uma experiência passageira, não uma ordem.',
+      'Você pode recomeçar sem se punir.',
+      'Cuidar de si também significa respeitar seus limites.',
+      'A constância cresce quando o próximo passo é simples.',
+      'Sua atenção merece ser protegida com intenção.',
+      'Um momento difícil não define sua história.',
+      'Pequenas escolhas repetidas constroem novos caminhos.',
+      'Peça apoio quando precisar; você não precisa resolver tudo só.',
+      'Volte ao que importa, com firmeza e gentileza.'
+    ];
+    const recoveryActions = [
+      'Afaste o celular por dez minutos e mude de ambiente.',
+      'Respire lentamente cinco vezes antes de decidir o que fazer.',
+      'Beba um copo de água e observe como está se sentindo.',
+      'Escreva o que aconteceu imediatamente antes do impulso.',
+      'Faça uma caminhada curta, mesmo que seja dentro de casa.',
+      'Escolha uma tarefa de cinco minutos e comece por ela.',
+      'Deixe o aparelho fora do quarto durante o próximo período de descanso.',
+      'Envie uma mensagem para alguém de confiança.',
+      'Faça uma oração breve e sincera sobre o que está vivendo.',
+      'Leia algumas páginas de um livro físico.',
+      'Desative uma notificação que costuma interromper sua atenção.',
+      'Organize um pequeno espaço ao seu redor.',
+      'Identifique se o que sente é cansaço, tédio, ansiedade ou solidão.',
+      'Adie a decisão por dez minutos e reavalie depois.',
+      'Prepare uma atividade offline para o horário mais vulnerável.',
+      'Reconheça uma vitória recente, por menor que pareça.',
+      'Planeje uma hora de dormir realista para hoje.',
+      'Faça alongamentos leves por alguns minutos.',
+      'Escolha uma refeição tranquila, sem pressa e sem culpa.',
+      'Anote uma razão importante para ter começado esta jornada.',
+      'Afaste-se de conteúdos e ambientes que alimentam o comportamento automático.',
+      'Troque alguns minutos de rolagem por uma conversa presencial.',
+      'Deixe preparada uma alternativa saudável para o próximo momento de tédio.',
+      'Faça uma pausa e perceba cinco coisas que consegue ver ao seu redor.',
+      'Divida uma tarefa grande em uma única ação executável.',
+      'Evite transformar um deslize em desistência; retome pelo próximo passo.',
+      'Coloque o telefone para carregar longe da cama.',
+      'Reserve alguns minutos para silêncio e reflexão.',
+      'Revise seu plano de proteção e ajuste o que não funcionou.',
+      'Celebre uma escolha alinhada aos seus valores.',
+      'Procure luz natural e faça uma pausa longe das telas.',
+      'Dê nome à emoção antes de tentar afastá-la.',
+      'Escolha um limite digital simples para cumprir hoje.',
+      'Faça uma atividade manual que mantenha as mãos ocupadas.',
+      'Peça ajuda profissional se o sofrimento ou a perda de controle persistirem.',
+      'Lembre-se: progresso é prática, não uma prova de perfeição.',
+      'Finalize o dia registrando um aprendizado e uma intenção para amanhã.'
+    ];
+    const recovery365 = Array.from({ length: 365 }, (_, i) =>
+      `${recoveryOpeners[i % recoveryOpeners.length]} ${recoveryActions[Math.floor(i / recoveryOpeners.length)]}`
+    );
+
+    let devotionalDayOffset = 0;
+
+    function getCurrent365Index() {
+      const startStr = $('journeyStartDate')?.value || restore('v2_journeyStart', getTodayISOKey());
+      const parts = startStr.split('-').map(Number);
+      const startDate = parts.length === 3 && parts.every(Number.isFinite)
+        ? new Date(parts[0], parts[1] - 1, parts[2], 12)
+        : new Date();
+      const chosen = new Date(startDate);
+      chosen.setDate(chosen.getDate() + Math.max(0, Math.min(364, getJourneyDayNumber() - 1 + devotionalDayOffset)));
+      const startUtc = Date.UTC(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+      const chosenUtc = Date.UTC(chosen.getFullYear(), chosen.getMonth(), chosen.getDate());
+      const day = Math.min(364, Math.max(0, Math.floor((chosenUtc - startUtc) / 86400000)));
+      return { day, dateObj: chosen };
+    }
+
+    function render365() {
+      const { day, dateObj } = getCurrent365Index();
+      const entry = devotional365[day];
+      if ($('devDayLabel')) $('devDayLabel').textContent = `Dia ${day + 1} de 365`;
+      if ($('devDateLabel')) {
+        $('devDateLabel').textContent = dateObj.toLocaleDateString('pt-BR', {
+          weekday: 'long',
+          day: '2-digit',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+      if ($('dailyVerseRef')) $('dailyVerseRef').textContent = `Leitura: ${entry.ref}`;
+      if ($('dailyVerseReflection')) $('dailyVerseReflection').textContent = entry.reflection;
+      if ($('recoveryDayLabel')) $('recoveryDayLabel').textContent = `Mensagem ${day + 1} de 365`;
+      if ($('dailyRecoveryMessage')) $('dailyRecoveryMessage').textContent = recovery365[day];
+
+      const favs = restore('v2_favorites', []);
+      const isFav = favs.some(f => f.type === 'leitura' && f.id === `leitura-${day + 1}`);
+      if ($('favVerseBtn')) $('favVerseBtn').textContent = isFav ? '★ Favoritada' : '⭐ Favoritar leitura';
+    }
+
+    function changeDevotionalDay(delta) {
+      devotionalDayOffset += delta;
+      render365();
+    }
+
+    function resetDevotionalToToday() {
+      devotionalDayOffset = 0;
+      render365();
+    }
+
+    function toggleFavoriteVerse() {
+      const { day } = getCurrent365Index();
+      const entry = devotional365[day];
+      const id = `leitura-${day + 1}`;
+      let favs = restore('v2_favorites', []);
+      const exists = favs.some(f => f.id === id);
+      if (exists) {
+        favs = favs.filter(f => f.id !== id);
+        showToast('Leitura removida dos favoritos.');
+      } else {
+        favs.unshift({
+          id,
+          type: 'leitura',
+          day: day + 1,
+          ref: entry.ref,
+          text: entry.reflection
+        });
+        showToast('Leitura salva nos favoritos!');
+      }
+      persist('v2_favorites', favs);
+      render365();
+      renderFavorites();
+    }
+
+    function renderFavorites() {
+      const favs = restore('v2_favorites', []);
+      if ($('favoritesCountPill')) $('favoritesCountPill').textContent = `⭐ ${favs.length}`;
+      if (!$('favoritesList')) return;
+      if (!favs.length) {
+        $('favoritesList').innerHTML = '<p class="muted">Nenhum item favoritado ainda.</p>';
+        return;
+      }
+      $('favoritesList').innerHTML = favs.slice(0, 8).map(item => `
+        <div class="history-item">
+          <div>
+            <strong>${escapeHtml(item.ref)}</strong>
+            <p style="margin:3px 0 0">${escapeHtml(item.text)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveCompleteDevotional() {
+      const reading = ($('reading')?.value || '').trim();
+      const reflection = ($('reflection')?.value || '').trim();
+      const practicalApp = ($('practicalApp')?.value || '').trim();
+      const prayer = ($('prayer')?.value || '').trim();
+      const gratitude = ($('gratitude')?.value || '').trim();
+
+      persist('reading', reading);
+      persist('reflection', reflection);
+      persist('prayer', prayer);
+      persist('v2_practicalApp', practicalApp);
+      persist('v2_gratitude', gratitude);
+
+      if (!reading && !reflection && !prayer && !practicalApp && !gratitude) {
+        if ($('devStatus')) $('devStatus').textContent = 'Preencha ao menos um campo para salvar no histórico.';
+        return;
+      }
+
+      const hist = restore('v2_devotionalHistory', []);
+      hist.unshift({
+        date: new Date().toLocaleDateString('pt-BR'),
+        dateKey: getTodayISOKey(),
+        reading: reading || 'Leitura livre',
+        reflection,
+        practicalApp,
+        prayer,
+        gratitude
+      });
+      persist('v2_devotionalHistory', hist);
+      renderDevotionalHistory();
+      updateDashboardStats();
+      checkAchievements();
+      if ($('devStatus')) $('devStatus').textContent = 'Devocional salvo no histórico.';
+      showToast('Devocional salvo com sucesso!');
+    }
+
+    function renderDevotionalHistory() {
+      const hist = restore('v2_devotionalHistory', []);
+      if (!$('devotionalHistoryList')) return;
+      if (!hist.length) {
+        $('devotionalHistoryList').innerHTML = '<p class="muted">Seus devocionais salvos aparecerão aqui.</p>';
+        return;
+      }
+      $('devotionalHistoryList').innerHTML = hist.slice(0, 5).map(item => `
+        <div class="history-item">
+          <div>
+            <strong>${escapeHtml(item.reading)}</strong> • <span class="muted">${item.date}</span>
+            ${item.reflection ? `<p style="margin:3px 0 0">${escapeHtml(item.reflection)}</p>` : ''}
+            ${item.practicalApp ? `<p class="muted" style="margin:3px 0 0">Prática: ${escapeHtml(item.practicalApp)}</p>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // CONQUISTAS (MEDALHAS)
+    // =========================================================================
+    const achievementDefinitions = {
+      corpo: [
+        ...[1,7,30,90,180,365].map((n,i)=>({id:'corpo_streak_'+n,icon:['🌱','🥉','🥈','🥇','🏅','🏆'][i],title:['Primeiro passo','Uma semana de constância','Um mês de cuidado','Três meses de compromisso','Seis meses de transformação','Um ano de constância'][i],desc:`${n} ${n===1?'dia':'dias'} registrados na jornada do corpo`,test:d=>d.bodyStreak>=n})),
+        {id:'corpo_kg',icon:'⚖️',title:'Primeiro quilo conquistado',desc:'Reduzir 1 kg em relação ao peso inicial cadastrado',test:d=>d.initialWeight>0&&d.lowestWeight>0&&d.lowestWeight<=d.initialWeight-1},
+        {id:'corpo_daily',icon:'🎯',title:'Primeira meta diária',desc:'Concluir e registrar um dia de metas',test:d=>d.completedDays>=1},
+        {id:'corpo_water',icon:'💧',title:'Meta de água alcançada',desc:'Atingir a meta diária de hidratação em pelo menos um dia',test:d=>d.waterGoalDays>=1},
+        {id:'corpo_activity',icon:'🚶',title:'Semana em movimento',desc:'Registrar atividade física em 7 dias diferentes',test:d=>d.activityDays>=7},
+        {id:'corpo_target',icon:'🏁',title:'Meta de peso alcançada',desc:'Atingir ou ficar abaixo do peso-meta definido no perfil',test:d=>d.targetWeight>0&&d.lowestWeight>0&&d.lowestWeight<=d.targetWeight}
+      ],
+      mente: [
+        ...[1,7,30,90,180,365].map((n,i)=>({id:'mente_streak_'+n,icon:['🌱','🥉','🥈','🥇','🏅','🏆'][i],title:['Minha primeira vitória','Uma semana de liberdade','Um mês de autocontrole','90 dias de superação','Uma mente fortalecida','Um ano de liberdade'][i],desc:`${n} ${n===1?'dia':'dias'} de liberdade registrados`,test:d=>d.freedomBest>=n})),
+        {id:'mente_first_habit',icon:'🌿',title:'Um novo começo',desc:'Registrar pelo menos um hábito saudável',test:d=>d.habitDays>=1},
+        {id:'mente_habit_week',icon:'🧠',title:'Mente disciplinada',desc:'Registrar hábitos saudáveis por 7 dias consecutivos',test:d=>d.habitStreak>=7},
+        {id:'mente_restart',icon:'🔄',title:'Recomeçar também é vencer',desc:'Retomar a jornada após zerar a sequência de liberdade',test:d=>d.freedomRestarted},
+        {id:'mente_journal',icon:'✍️',title:'Autoconhecimento em prática',desc:'Registrar 7 entradas no diário de emoções e vitórias',test:d=>d.journalCount>=7},
+        {id:'mente_habit_month',icon:'🌳',title:'Constância que floresce',desc:'Registrar hábitos saudáveis por 30 dias no total',test:d=>d.habitDays>=30}
+      ],
+      espirito: [
+        ...[1,7,30,90,180,365].map((n,i)=>({id:'espirito_streak_'+n,icon:['🌱','🥉','🥈','🥇','🏅','🏆'][i],title:['Meu primeiro encontro','Uma semana com Deus','Firmado na Palavra','Raízes profundas','Fé fortalecida','Um ano na presença de Deus'][i],desc:`${n} ${n===1?'dia':'dias'} consecutivos com devocional salvo`,test:d=>d.devotionalStreak>=n})),
+        {id:'espirito_first',icon:'📖',title:'Primeiro encontro',desc:'Registrar o primeiro devocional',test:d=>d.devotionalCount>=1},
+        {id:'espirito_seven',icon:'🙏',title:'Palavra diária',desc:'Completar 7 registros devocionais',test:d=>d.devotionalCount>=7},
+        {id:'espirito_thirty',icon:'📚',title:'Firmado na Palavra',desc:'Completar 30 registros devocionais',test:d=>d.devotionalCount>=30},
+        {id:'espirito_gratitude',icon:'💛',title:'Coração agradecido',desc:'Registrar ao menos um agradecimento em um devocional',test:d=>d.gratitudeCount>=1},
+        {id:'espirito_gratitude7',icon:'🌻',title:'Gratidão constante',desc:'Registrar agradecimentos em 7 devocionais',test:d=>d.gratitudeCount>=7},
+        {id:'espirito_year',icon:'✨',title:'Jornada de fé',desc:'Completar 365 registros devocionais',test:d=>d.devotionalCount>=365}
+      ]
+    };
+    let activeAchievementCategory = 'corpo';
+
+    function getAchievementData(){
+      const dates = arr => [...new Set((arr||[]).filter(Boolean))].sort();
+      const consecutive = values => { const set=new Set(values); let best=0,run=0,prev=null; values.forEach(k=>{const dt=new Date(k+'T12:00:00'); if(prev){const diff=(dt-prev)/86400000;run=diff===1?run+1:1}else run=1;best=Math.max(best,run);prev=dt;}); return best; };
+      const completed=dates(restore('v2_completedDays',[]));
+      const measures=restore('measures',[]); const profile=restore('v2_userProfile',{});
+      const initialWeight=Number(profile.initialWeight||104.55); const targetWeight=Number(profile.targetWeight||0);
+      const weights=measures.map(x=>Number(x.weight)).filter(x=>x>0);
+      const activity=restore('v2_exerciseLogs',[]); const activityDays=dates(activity.map(x=>x.dateISO||x.dateKey));
+      let waterGoalDays=0; try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('meuPlano_v2_water_')){const v=JSON.parse(localStorage.getItem(k)||'null');if(v&&Number(v.ml)>=Number(v.goal))waterGoalDays++;}}}catch(e){}
+      const habitDates=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^meuPlano_v2_habits9_\d{4}-\d{2}-\d{2}$/.test(k)){const v=JSON.parse(localStorage.getItem(k)||'[]');if(Array.isArray(v)&&v.some(Boolean))habitDates.push(k.slice(-10));}}}catch(e){}
+      const freedom=restore('v2_freedom',{streak:0,best:0}); const dev=restore('v2_devotionalHistory',[]);
+      const devDates=dates(dev.map(x=>x.dateKey));
+      const gratitudeCount=dev.filter(x=>String(x.gratitude||'').trim()).length;
+      const restart=Boolean(restore('v2_freedomRestarted',false));
+      const journals=restore('v2_mindJournal',[]);
+      return {bodyDays:completed.length,bodyStreak:consecutive(completed),completedDays:completed.length,waterGoalDays,activityDays:activityDays.length,initialWeight,lowestWeight:weights.length?Math.min(...weights):0,targetWeight,freedomBest:Number(freedom.best)||0,freedomRestarted:restart,habitDays:habitDates.length,habitStreak:consecutive(dates(habitDates)),journalCount:Array.isArray(journals)?journals.length:0,devotionalCount:dev.length,devotionalStreak:consecutive(devDates),gratitudeCount};
+    }
+
+    function showAchievementCategory(category){
+      if(!achievementDefinitions[category])return; activeAchievementCategory=category;
+      document.querySelectorAll('[data-ach-category]').forEach(b=>b.classList.toggle('active',b.dataset.achCategory===category));
+      renderAchievements();
+    }
+
+    function renderAchievements(){
+      const data=getAchievementData(); const unlocked=restore('metanoiaAchievementsUnlockedV1',{});
+      const names={corpo:'💪 Conquistas do Corpo',mente:'🧠 Conquistas da Mente',espirito:'✝️ Conquistas do Espírito'};
+      const descriptions={corpo:'Saúde, movimento, hidratação e cuidado diário.',mente:'Liberdade, autocontrole, hábitos saudáveis e recomeços.',espirito:'Fé, Palavra, oração e gratidão cultivadas no cotidiano.'};
+      let total=0,totalUnlocked=0;
+      Object.entries(achievementDefinitions).forEach(([cat,list])=>{
+        let count=0;
+        list.forEach(a=>{const was=Boolean(unlocked[a.id]);if(!was&&a.test(data)){unlocked[a.id]={date:getTodayISOKey()};}if(unlocked[a.id])count++;});
+        total+=list.length;totalUnlocked+=count;
+        const pct=Math.round(count/list.length*100);const key=cat[0].toUpperCase()+cat.slice(1);
+        const el=id=>$(id); if(el('achievement'+key+'Pct'))el('achievement'+key+'Pct').textContent=pct+'%';
+        if(el('achievement'+key+'Count'))el('achievement'+key+'Count').textContent=`${count}/${list.length}`;
+        if(el('achievement'+key+'Bar'))el('achievement'+key+'Bar').style.width=pct+'%';
+      });
+      persist('metanoiaAchievementsUnlockedV1',unlocked);
+      const pct=Math.round(totalUnlocked/total*100);
+      if($('achievementTotalPct'))$('achievementTotalPct').textContent=pct+'%';
+      if($('achievementTotalCount'))$('achievementTotalCount').textContent=`${totalUnlocked} de ${total} conquistas desbloqueadas`;
+      if($('achievementTotalBar'))$('achievementTotalBar').style.width=pct+'%';
+      const list=achievementDefinitions[activeAchievementCategory];
+      if($('achievementCategoryTitle'))$('achievementCategoryTitle').textContent=names[activeAchievementCategory];
+      if($('achievementCategoryDescription'))$('achievementCategoryDescription').textContent=descriptions[activeAchievementCategory];
+      const count=list.filter(a=>unlocked[a.id]).length;
+      if($('achievementCategoryProgress'))$('achievementCategoryProgress').textContent=`${count}/${list.length} • ${Math.round(count/list.length*100)}%`;
+      if($('achievementCategoryList'))$('achievementCategoryList').innerHTML=list.map(a=>{
+        const record=unlocked[a.id];const date=record?.date?new Date(record.date+'T12:00:00').toLocaleDateString('pt-BR'):'';
+        return `<article class="achievement-item ${record?'unlocked':'locked'}"><div class="achievement-medal">${record?a.icon:'🔒'}</div><div><h3>${a.title}</h3><p>${a.desc}</p></div><div><div class="achievement-status">${record?'✓ Conquistada':'Bloqueada'}</div>${date?`<div class="achievement-date">${date}</div>`:''}</div></article>`;
+      }).join('');
+    }
+
+    function checkAchievements(){renderAchievements();}
+
+    // =========================================================================
+    // RELATÓRIO E BACKUP / RESTAURAÇÃO JSON
+    // =========================================================================
+    function copyMonthlyReport() {
+      const lines = [
+        'METANÓIA — RELATÓRIO DE PROGRESSO',
+        `Últimos 7 dias: ${$('weeklyReportSummary')?.textContent || '—'} (${$('weeklyReportDetail')?.textContent || '—'})`,
+        `Últimos 30 dias: ${$('monthlyReportSummary')?.textContent || '—'} (${$('monthlyReportDetail')?.textContent || '—'})`,
+        `Peso: ${$('repWeight')?.textContent || '—'}`,
+        `Cintura: ${$('repWaist')?.textContent || '—'}`,
+        `Água: ${$('repWater')?.textContent || '—'}`,
+        `Alimentação: ${$('repDiet')?.textContent || '—'}`,
+        `Atividade: ${$('repActivity')?.textContent || '—'}`,
+        `Higiene digital: ${$('repDigital')?.textContent || '—'}`,
+        `Devocional: ${$('repDevotional')?.textContent || '—'}`,
+        `Hábitos: ${$('repHabits')?.textContent || '—'}`
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines).then(() => {
+          showToast('Relatório copiado para a área de transferência!');
+        }).catch(() => {
+          fallbackCopyText(lines);
+        });
+      } else {
+        fallbackCopyText(lines);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Relatório copiado!');
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+    }
+
+    function exportBackup() {
+      try {
+        const data = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('meuPlano_')) {
+            data[k] = localStorage.getItem(k);
+          }
+        }
+        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `metanoia_backup_${getTodayISOKey()}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('Backup JSON exportado!');
+      } catch (e) {
+        showToast('Erro ao exportar backup.');
+      }
+    }
+
+    function triggerImport() {
+      $('importFileInput')?.click();
+    }
+
+    function importBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (file.size > 10 * 1024 * 1024) {
+        showToast('O arquivo excede o limite de 10 MB.');
+        event.target.value = '';
+        return;
+      }
+      if (!window.confirm('A restauração substituirá os dados MetanóIA existentes neste aparelho. Deseja continuar?')) {
+        event.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const payload = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+          if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new Error('Formato inválido');
+          const entries = Object.entries(payload).filter(([k]) => typeof k === 'string' && k.startsWith('meuPlano_'));
+          if (!entries.length) throw new Error('Backup sem dados MetanóIA');
+          entries.forEach(([k, value]) => {
+            localStorage.setItem(k, typeof value === 'string' ? value : JSON.stringify(value));
+          });
+          showToast('Backup restaurado! Atualizando tela...');
+          setTimeout(() => window.location.reload(), 700);
+        } catch (err) {
+          showToast('Não foi possível restaurar: arquivo inválido ou sem dados MetanóIA.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // CHATBOT MENTOR METANÓIA (GEMINI API + FALLBACK INTELIGENTE CONTEXTUAL)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getChatHistory() {
+      return restore('v2_chatHistory', [
+        {
+          role: 'ai',
+          text: 'Olá! Sou o Mentor MetanóIA. Estou aqui para caminhar com você na renovação da mente, no cuidado com o corpo e no fortalecimento da fé — sem julgamento. Como posso te apoiar hoje?'
+        }
+      ]);
+    }
+
+    function renderChatHistory() {
+      const container = $('chatMessagesContainer');
+      if (!container) return;
+      const msgs = getChatHistory();
+      container.innerHTML = msgs.map(m => `
+        <div class="chat-msg ${m.role === 'user' ? 'user' : 'ai'}">${escapeHtml(m.text).replace(/\n/g, '<br>')}</div>
+      `).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function clearChatHistory() {
+      const initial = [
+        {
+          role: 'ai',
+          text: 'Conversa limpa! Como você está se sentindo agora? Podemos falar sobre rotina, corpo, mente ou fé.'
+        }
+      ];
+      persist('v2_chatHistory', initial);
+      renderChatHistory();
+      showToast('Histórico do chat limpo.');
+    }
+
+    function buildLocalMentorReply(userText) {
+      const p = getUserProfile();
+      const nome = p.name ? p.name.split(/\s+/)[0] : 'você';
+      const q = userText.toLowerCase();
+      const doneHabits = habitIds.filter(id => Boolean($(id)?.checked)).length;
+      const water = getWaterStateToday();
+
+      if (q.includes('gatilho') || q.includes('vontade') || q.includes('impulso') || q.includes('porn') || q.includes('rede')) {
+        const repl = ($('replacement')?.value || '').trim();
+        return `${nome}, respire fundo por 4 segundos e solte devagar. O impulso é uma onda passageira — ele não precisa virar ação.\n\n• Afaste o aparelho por 10 minutos.\n• Beba água e mude de cômodo.\n${repl ? `• Seu plano salvo: ${repl}\n` : ''}Se quiser, clique no botão 🛡️ SOS no topo para iniciar o cronômetro guiado de 10 minutos.`;
+      }
+      if (q.includes('progresso') || q.includes('hoje') || q.includes('hábito') || q.includes('analis')) {
+        return `Hoje você já marcou ${doneHabits} de ${habitIds.length} hábitos diários e registrou ${water.ml} ml de água (meta: ${water.goal} ml). Lembre-se: constância imperfeita vence o tudo-ou-nada. Escolha apenas o próximo passo simples para agora.`;
+      }
+      if (q.includes('aliment') || q.includes('jejum') || q.includes('peso') || q.includes('água') || q.includes('corpo')) {
+        return `Para o corpo, mantenha o foco no simples: meta calórica de referência de ~${p.calories || 1950} kcal, proteína em torno de ${p.protein || '110–125 g/dia'}, boa hidratação e uma janela de jejum confortável (12–14h, se adequado ao seu caso). Sem alimentos "proibidos" — priorize regularidade e saciedade.`;
+      }
+      if (q.includes('bíbl') || q.includes('fé') || q.includes('oração') || q.includes('espiritual')) {
+        const idx = getCurrent365Index().day;
+        const v = devotional365[idx];
+        return `Para o seu momento de fé (${p.bible || 'NVI'}): leia ${v.ref}. ${v.reflection} Tire 2 minutos de silêncio e entregue o que pesa hoje em oração.`;
+      }
+      return `${nome}, ouvi você: "${userText}". Vamos dividir isso em um passo pequeno e possível para hoje. Qual área você quer priorizar agora — corpo, mente ou fé?`;
+    }
+
+    function buildMentorAppContext() {
+      const today = getTodayISOKey();
+      const profile = getUserProfile();
+      const safeProfile = {
+        name: profile.name || '', age: profile.age, sex: profile.sex,
+        initialWeight: profile.initialWeight, targetWeight: profile.targetWeight,
+        height: profile.height, calories: profile.calories, protein: profile.protein,
+        bible: profile.bible, goals: profile.goals, purpose: profile.purpose
+      };
+      const habits = habitIds.map((id, index) => ({
+        habit: $('' + id)?.closest('label')?.innerText?.trim() || `Hábito ${index + 1}`,
+        completed: Boolean($(id)?.checked)
+      }));
+      const read = (key, fallback) => restore(key, fallback);
+      const measurements = read('measures', []);
+      const exerciseLogs = read('v2_exerciseLogs', []);
+      const mealLogs = read('v2_mealLogs', []);
+      const mindJournal = read('v2_mindJournal', []);
+      const devotionalHistory = read('v2_devotionalHistory', []);
+      const freedom = read('v2_freedom', {});
+      const water = getWaterStateToday();
+      return {
+        date: today,
+        profile: safeProfile,
+        journey: { startDate: read('v2_journeyStart', today), dayNumber: getJourneyDayNumber() },
+        habitsToday: habits,
+        waterToday: water,
+        recentMeasurements: Array.isArray(measurements) ? measurements.slice(-8) : [],
+        recentExerciseLogs: Array.isArray(exerciseLogs) ? exerciseLogs.slice(-8) : [],
+        recentMealLogs: Array.isArray(mealLogs) ? mealLogs.slice(-8) : [],
+        recentMindJournal: Array.isArray(mindJournal) ? mindJournal.slice(-5) : [],
+        recentDevotionalHistory: Array.isArray(devotionalHistory) ? devotionalHistory.slice(-5) : [],
+        freedomStatus: freedom,
+        socialMedia: {
+          limit: read('v2_socialLimit', null),
+          actual: read('v2_socialActual_' + today, read('v2_socialActual', null)),
+          vulnerableHours: read('v2_vulnerableHours', '')
+        }
+      };
+    }
+
+    async function callOpenAIMentor(userText) {
+      const history = getChatHistory().slice(0, -1).slice(-12).map(m => ({
+        role: m.role === 'user' ? 'user' : 'assistant',
+        content: String(m.text || '').slice(0, 5000)
+      }));
+      const response = await fetch('/api/mentor', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: userText,
+          history,
+          appContext: buildMentorAppContext()
+        })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || `Falha na conexão com o Mentor (HTTP ${response.status}).`);
+      }
+      if (!data.reply) throw new Error('A API não retornou uma resposta válida.');
+      return data.reply;
+    }
+
+    async function sendChatMessage(text) {
+      const clean = (text || '').trim();
+      if (!clean) return;
+
+      const history = getChatHistory();
+      history.push({ role: 'user', text: clean });
+      while (history.length > 80) history.shift();
+      persist('v2_chatHistory', history);
+      renderChatHistory();
+
+      const container = $('chatMessagesContainer');
+      const typingEl = document.createElement('div');
+      typingEl.className = 'chat-msg ai';
+      typingEl.id = 'chatTypingIndicator';
+      typingEl.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+      if (container) {
+        container.appendChild(typingEl);
+        container.scrollTop = container.scrollHeight;
+      }
+
+      const sendBtn = $('chatSendBtn');
+      if (sendBtn) sendBtn.disabled = true;
+
+      try {
+        const aiReply = await callOpenAIMentor(clean);
+        const updated = getChatHistory();
+        updated.push({ role: 'ai', text: aiReply });
+        while (updated.length > 80) updated.shift();
+        persist('v2_chatHistory', updated);
+        renderChatHistory();
+      } catch (error) {
+        const updated = getChatHistory();
+        updated.push({ role: 'ai', text: `Não consegui acessar a inteligência artificial agora. ${error.message || 'Verifique se o servidor está ativo e configurado.'} Sua mensagem continua salva nesta conversa; você pode tentar novamente.` });
+        while (updated.length > 80) updated.shift();
+        persist('v2_chatHistory', updated);
+        renderChatHistory();
+      } finally {
+        if ($('chatTypingIndicator')) $('chatTypingIndicator').remove();
+        if (sendBtn) sendBtn.disabled = false;
+      }
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = $('chatInput');
+      if (!input) return;
+      const val = input.value;
+      input.value = '';
+      sendChatMessage(val);
+    }
+
+    function sendQuickPrompt(promptText) {
+      sendChatMessage(promptText);
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO COMPLETA
+    // =========================================================================
+    function init() {
+      const todayISO = getTodayISOKey();
+      const savedStart = restore('v2_journeyStart', todayISO);
+      if ($('journeyStartDate')) $('journeyStartDate').value = savedStart;
+      if (!localStorage.getItem('meuPlano_v2_journeyStart')) {
+        persist('v2_journeyStart', todayISO);
+      }
+
+      const todayHabitsKey = 'v2_habits9_' + todayISO;
+      let savedHabits = restore(todayHabitsKey, null);
+      if (!Array.isArray(savedHabits)) {
+        const previousDate = restore('v2_habits9_date', null);
+        const legacyHabits = restore('v2_habits9', []);
+        // Na primeira abertura desta versão, preserva as marcações antigas como sendo de hoje.
+        savedHabits = !previousDate && Array.isArray(legacyHabits) ? legacyHabits : [];
+      }
+      habitIds.forEach((id, idx) => {
+        if ($(id)) {
+          $(id).checked = Boolean(savedHabits[idx]);
+          $(id).addEventListener('change', updateHabits);
+        }
+      });
+      updateHabits();
+
+      const fast = restore('fast', null);
+      if (fast && fast.start && fast.end) {
+        if ($('fastStart')) $('fastStart').value = fast.start;
+        if ($('fastEnd')) $('fastEnd').value = fast.end;
+      }
+      calcFast();
+      loadBodyTargets();
+
+      let dailyChecks = restore(getDailyChecksKey(todayISO), null);
+      if (!dailyChecks || typeof dailyChecks !== 'object') {
+        const migrated = restore('v2_dailyChecksMigrated', false);
+        dailyChecks = {};
+        dailyCheckIds.forEach(id => { dailyChecks[id] = !migrated && Boolean(restore('check_' + id, false)); });
+        persist(getDailyChecksKey(todayISO), dailyChecks);
+        if (!migrated) persist('v2_dailyChecksMigrated', true);
+      }
+      dailyCheckIds.forEach(id => {
+        if ($(id)) {
+          $(id).checked = Boolean(dailyChecks[id]);
+          $(id).addEventListener('change', () => saveDailyCheck(id, $(id).checked));
+        }
+      });
+
+      if ($('vulnerableHours')) $('vulnerableHours').value = restore('v2_vulnerableHours', '');
+      if ($('triggers')) $('triggers').value = restore('triggers', '');
+      if ($('replacement')) $('replacement').value = restore('replacement', '');
+      if ($('socialLimitGoal')) $('socialLimitGoal').value = restore('v2_socialLimit', '');
+      if ($('socialActualToday')) {
+        const actualDate = restore('v2_socialActualDate', null);
+        const todayActual = restore('v2_socialActual_' + todayISO, null);
+        if (todayActual !== null) {
+          $('socialActualToday').value = todayActual;
+        } else if (!actualDate) {
+          const legacyActual = restore('v2_socialActual', '');
+          $('socialActualToday').value = legacyActual;
+          persist('v2_socialActual_' + todayISO, String(legacyActual || ''));
+          persist('v2_socialActualDate', todayISO);
+        } else {
+          $('socialActualToday').value = '';
+        }
+      }
+      if ($('mood')) $('mood').value = restore('mood', 'Bem e tranquila');
+      if ($('journal')) $('journal').value = restore('journal', '');
+      if ($('reading')) $('reading').value = restore('reading', '');
+      if ($('reflection')) $('reflection').value = restore('reflection', '');
+      if ($('prayer')) $('prayer').value = restore('prayer', '');
+      if ($('practicalApp')) $('practicalApp').value = restore('v2_practicalApp', '');
+      if ($('gratitude')) $('gratitude').value = restore('v2_gratitude', '');
+
+      const savedMeals = restore('v2_mealsChecked_' + getTodayISOKey(), []);
+      mealCheckIds.forEach((id, idx) => {
+        if ($(id)) {
+          $(id).checked = Boolean(savedMeals[idx]);
+          $(id).addEventListener('change', updateDietAdherence);
+        }
+      });
+      updateDietAdherence();
+
+      renderMeasures();
+      renderWeightLossProgress();
+      renderWaterTracker();
+      renderMealLogs();
+      renderExerciseLogs();
+      renderFreedomCounter();
+      initHealthyHabits();
+      renderMindJournal();
+      renderAiTipOfTheDay();
+      render365();
+      renderFavorites();
+      renderDevotionalHistory();
+      renderCompletedDays();
+      loadProfileForm();
+      applyUserProfileToUI();
+      renderChatHistory();
+      updateDashboardStats();
+      renderPeriodReports();
+      checkAchievements();
+
+      const lastTab = restore('v2_activeTab', 'tab-inicio');
+      if ($(lastTab)) switchTab(lastTab);
+    }
+
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && $('emergencyModal')?.classList.contains('open')) closeEmergencyModal();
+    });
+    $('emergencyModal')?.addEventListener('click', event => {
+      if (event.target === $('emergencyModal')) closeEmergencyModal();
+    });
+    window.addEventListener('DOMContentLoaded', init);
+  
+    // Banco local de hábitos saudáveis e dicas educativas do MetanóIA
+    const HEALTHY_HABIT_DEFAULTS = [
+      'Beber água ao longo do dia',
+      'Fazer uma caminhada ou atividade física',
+      'Ler por pelo menos 10 minutos',
+      'Fazer uma oração ou momento de reflexão',
+      'Comer frutas ou vegetais',
+      'Fazer uma pausa e alongar o corpo',
+      'Evitar telas antes de dormir',
+      'Dormir no horário planejado',
+      'Registrar algo pelo qual sou grata'
+    ];
+    const HEALTHY_TIPS = [
+      {title:'Comece pequeno',text:'Escolha uma mudança tão simples que seja fácil repeti-la. Cinco minutos de caminhada já podem ser um começo.'},
+      {title:'Associe um hábito a uma rotina',text:'Depois de escovar os dentes, por exemplo, alongue-se por dois minutos. Uma rotina existente pode servir de lembrete.'},
+      {title:'Prepare o ambiente',text:'Deixe a garrafa de água visível, o livro ao alcance ou a roupa de caminhada separada.'},
+      {title:'Consistência antes da intensidade',text:'Uma prática curta e frequente costuma ser mais sustentável do que uma meta muito exigente que não cabe na rotina.'},
+      {title:'Cuide do sono',text:'Tente manter horários regulares e crie um ritual tranquilo para desacelerar antes de dormir.'},
+      {title:'Movimente-se de forma possível',text:'Caminhar, dançar, pedalar ou fazer pausas ativas são maneiras de incluir movimento no dia.'},
+      {title:'Inclua alimentos variados',text:'Procure combinar frutas, verduras, legumes, feijões e outros alimentos variados nas refeições.'},
+      {title:'Hidrate-se ao longo do dia',text:'Distribua a ingestão de água durante o dia e ajuste a quantidade às suas necessidades e orientações profissionais.'},
+      {title:'Faça pausas conscientes',text:'Reserve alguns minutos para respirar, observar como está se sentindo e relaxar os ombros.'},
+      {title:'Reduza distrações',text:'Ao iniciar uma tarefa importante, silencie notificações e deixe o celular fora do alcance por um período.'},
+      {title:'Celebre o que conseguiu',text:'Reconheça cada pequena atitude saudável. Valorizar o progresso ajuda a manter a motivação.'},
+      {title:'Planeje o próximo passo',text:'Antes de dormir, escolha um hábito simples que deseja praticar amanhã e pense quando poderá fazê-lo.'},
+      {title:'Leia um pouco todos os dias',text:'Dez minutos de leitura já criam contato frequente com o conhecimento e podem se tornar uma rotina prazerosa.'},
+      {title:'Cultive a gratidão',text:'Anote uma coisa boa do dia. O exercício pode ajudar a direcionar a atenção para experiências positivas.'},
+      {title:'Respeite seus limites',text:'Adapte as metas à sua realidade, condição física e momento de vida. Descanso também faz parte do cuidado.'},
+      {title:'Não transforme um deslize em desistência',text:'Se um dia não sair como planejado, retome no próximo momento possível. Recomeçar faz parte da constância.'},
+      {title:'Faça uma pausa das telas',text:'Experimente reservar um intervalo sem celular para uma conversa, leitura ou atividade ao ar livre.'},
+      {title:'Deixe o hábito específico',text:'Em vez de “me exercitar mais”, experimente “caminhar por 15 minutos depois do almoço”.'},
+      {title:'Divida metas grandes',text:'Transforme objetivos amplos em ações pequenas, claras e acompanháveis ao longo da semana.'},
+      {title:'Cuide da mente e do corpo',text:'Momentos de lazer, vínculos positivos, movimento, alimentação e sono se complementam no cuidado diário.'}
+    ];
+    const HEALTHY_HABITS_KEY = 'metanoiaHealthyHabitsV1';
+    let healthyHabitTipIndex = 0;
+
+    function healthyLocalDateKey(date = new Date()) {
+      const y=date.getFullYear(), m=String(date.getMonth()+1).padStart(2,'0'), d=String(date.getDate()).padStart(2,'0');
+      return `${y}-${m}-${d}`;
+    }
+    function loadHealthyHabitData() {
+      try {
+        const saved=JSON.parse(localStorage.getItem(HEALTHY_HABITS_KEY)||'null');
+        if(saved && Array.isArray(saved.habits) && saved.logs && typeof saved.logs==='object') return saved;
+      } catch(e) {}
+      return {habits:HEALTHY_HABIT_DEFAULTS.map((name,i)=>({id:'default-'+i,name})),logs:{}};
+    }
+    let healthyHabitData = loadHealthyHabitData();
+    function saveHealthyHabitData() {
+      try { localStorage.setItem(HEALTHY_HABITS_KEY,JSON.stringify(healthyHabitData)); } catch(e) {}
+    }
+    function healthyCompletedOn(key) {
+      const arr=healthyHabitData.logs[key]||[];
+      return arr.length>0;
+    }
+    function healthyHabitStreaks() {
+      const dates=Object.keys(healthyHabitData.logs).filter(k=>healthyCompletedOn(k)).sort();
+      let best=0,run=0,prev=null;
+      dates.forEach(k=>{
+        const dt=new Date(k+'T12:00:00');
+        const diff=prev ? Math.round((dt-prev)/86400000) : null;
+        run=diff===1?run+1:1; best=Math.max(best,run); prev=dt;
+      });
+      const today=healthyLocalDateKey();
+      const anchor=healthyCompletedOn(today)?today:(()=>{const d=new Date();d.setDate(d.getDate()-1);return healthyLocalDateKey(d);})();
+      let current=0, cursor=new Date(anchor+'T12:00:00');
+      while(healthyCompletedOn(healthyLocalDateKey(cursor)) && current<500) {
+        current++; cursor.setDate(cursor.getDate()-1);
+      }
+      return {current,best};
+    }
+    function renderHealthyHabits() {
+      const today=healthyLocalDateKey();
+      const completed=new Set(healthyHabitData.logs[today]||[]);
+      const list=document.getElementById('healthyHabitList');
+      if(!list) return;
+      document.getElementById('healthyHabitDate').textContent='Hábitos de hoje · '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+      list.innerHTML='';
+      healthyHabitData.habits.forEach(h=>{
+        const row=document.createElement('div'); row.className='healthy-habit-row';
+        const check=document.createElement('input'); check.type='checkbox'; check.id='hh-'+h.id; check.checked=completed.has(h.id);
+        check.addEventListener('change',()=>toggleHealthyHabit(h.id,check.checked));
+        const label=document.createElement('label'); label.htmlFor=check.id; label.textContent=h.name;
+        row.append(check,label);
+        if(!String(h.id).startsWith('default-')) {
+          const del=document.createElement('button'); del.type='button'; del.className='habit-delete'; del.title='Excluir hábito'; del.textContent='×';
+          del.addEventListener('click',()=>deleteHealthyHabit(h.id)); row.append(del);
+        }
+        list.append(row);
+      });
+      const total=healthyHabitData.habits.length, count=healthyHabitData.habits.filter(h=>completed.has(h.id)).length;
+      document.getElementById('healthyHabitCount').textContent=`${count} de ${total} concluídos`;
+      document.getElementById('healthyHabitProgress').style.width=(total?count/total*100:0)+'%';
+      const streak=healthyHabitStreaks();
+      document.getElementById('healthyHabitStreak').textContent=streak.current+' '+(streak.current===1?'dia':'dias');
+      document.getElementById('healthyHabitBest').textContent=streak.best+' '+(streak.best===1?'dia':'dias');
+    }
+    function toggleHealthyHabit(id,checked) {
+      const today=healthyLocalDateKey(), set=new Set(healthyHabitData.logs[today]||[]);
+      checked?set.add(id):set.delete(id);
+      if(set.size) healthyHabitData.logs[today]=Array.from(set); else delete healthyHabitData.logs[today];
+      saveHealthyHabitData(); renderHealthyHabits();
+    }
+    function addHealthyHabit() {
+      const input=document.getElementById('newHealthyHabit'), name=input.value.trim();
+      if(!name) { input.focus(); return; }
+      if(healthyHabitData.habits.some(h=>h.name.toLowerCase()===name.toLowerCase())) { alert('Esse hábito já está na sua lista.'); return; }
+      healthyHabitData.habits.push({id:'custom-'+Date.now(),name});
+      input.value=''; saveHealthyHabitData(); renderHealthyHabits();
+    }
+    function deleteHealthyHabit(id) {
+      if(!confirm('Excluir este hábito da sua lista? O histórico registrado será preservado.')) return;
+      healthyHabitData.habits=healthyHabitData.habits.filter(h=>h.id!==id);
+      saveHealthyHabitData(); renderHealthyHabits();
+    }
+    function resetHealthyHabitsToday() {
+      if(!confirm('Desmarcar todos os hábitos de hoje?')) return;
+      delete healthyHabitData.logs[healthyLocalDateKey()];
+      saveHealthyHabitData(); renderHealthyHabits();
+    }
+    function showNextHealthyTip() {
+      healthyHabitTipIndex=(healthyHabitTipIndex+1)%HEALTHY_TIPS.length;
+      const tip=HEALTHY_TIPS[healthyHabitTipIndex];
+      document.getElementById('healthyHabitTipTitle').textContent=tip.title;
+      document.getElementById('healthyHabitTipText').textContent=tip.text;
+      document.getElementById('healthyHabitTipCounter').textContent=`Dica ${healthyHabitTipIndex+1} de ${HEALTHY_TIPS.length}`;
+    }
+    function initHealthyHabits() {
+      renderHealthyHabits();
+      healthyHabitTipIndex=Math.floor(Math.random()*HEALTHY_TIPS.length);
+      const tip=HEALTHY_TIPS[healthyHabitTipIndex];
+      document.getElementById('healthyHabitTipTitle').textContent=tip.title;
+      document.getElementById('healthyHabitTipText').textContent=tip.text;
+      document.getElementById('healthyHabitTipCounter').textContent=`Dica ${healthyHabitTipIndex+1} de ${HEALTHY_TIPS.length}`;
+    }
+
+    
+    // Inicialização dos lembretes
+    updateReminderBadge();
+    scheduleReminderChecks();
+
+</script>
+</body>
+</html>
